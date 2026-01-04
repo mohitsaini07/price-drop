@@ -1,8 +1,9 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Tag } from "lucide-react"
+import AuthButton from "@/components/AuthButton"
 
-export function Header() {
+export function Header({user}) {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60 px-20">
       <div className="container flex h-16 items-center justify-between">
@@ -35,9 +36,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <Button variant="ghost" size="sm" className="hidden md:flex cursor-pointer">
-            Sign In
-          </Button>
+          <AuthButton user={user}/>
           <Button size="sm" className="bg-primary hover:bg-primary/90 cursor-pointer">
             Get Started
           </Button>

@@ -66,7 +66,7 @@ export function HeroSection() {
           </h1>
 
           {/* Subheading */}
-          <p className="mb-12 text-lg text-muted-foreground text-balance md:text-xl lg:text-2xl">
+          <p className="mb-12 text-sm text-muted-foreground text-balance md:text-lg lg:text-xl">
             Paste any product link and discover the lowest prices across all
             major retailers. Save time, save money.
           </p>

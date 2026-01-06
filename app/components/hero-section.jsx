@@ -1,24 +1,42 @@
 "use client";
 
 import { useState } from "react";
+import { addProduct } from "../actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowRight, Loader2, Sparkles } from "lucide-react";
+import {toast} from "sonner"
+import AuthModal from "@/components/AuthModal";
 
-export function HeroSection() {
-  const [productUrl, setProductUrl] = useState("");
+export function HeroSection({user}) {
+  const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => { 
     e.preventDefault();
-    setLoading(true);
-    try {
-    } catch (error) {
-    } finally {
-      setLoading(false);
-    }
-  };
 
+    if (!user) {
+      setShowAuthModal(true);
+      return;
+    }
+
+    setLoading(true);
+
+    const formData = new FormData();
+    formData.append("url", url);
+
+    const result = await addProduct(formData);
+
+    if (result.error) {
+      toast.error(result.error);
+    } else {
+      toast.success(result.message || "Product tracked successfully!");
+      setUrl("");
+    }
+
+    setLoading(false);
+  };
   return (
     <section className="relative overflow-hidden py-20 md:py-32">
       {/* Background decoration */}
@@ -71,28 +89,32 @@ export function HeroSection() {
             major retailers. Save time, save money.
           </p>
 
-          {/* Search Input */}
+          {/* Form */}
           <form onSubmit={handleSubmit} className="mx-auto mb-6 max-w-2xl">
             <div className="relative">
               <Input
                 type="url"
                 placeholder="Paste product link here (Amazon, eBay, Walmart, etc.)"
-                value={productUrl}
-                onChange={(e) => setProductUrl(e.target.value)}
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
                 className="h-14 pr-32 text-base placeholder:text-muted-foreground/60"
                 required
                 disabled={loading}
               />
               <Button
                 size="lg"
+                type="submit"
+                disabled={loading}
                 className="absolute right-1.5 top-1.5 h-11 bg-primary hover:bg-primary/90 cursor-pointer"
               >
                 {loading ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> 
+                  </>
                 ) : (
                   "Track Price"
                 )}
-                <ArrowRight className="ml-2 h-4 w-4" />
+                {/* <ArrowRight className="ml-2 h-4 w-4" /> */}
               </Button>
             </div>
           </form>
@@ -102,7 +124,7 @@ export function HeroSection() {
             {"No signup required • Free forever • Compare 50+ retailers"}
           </p>
 
-          {/* Auth Model */}
+          <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} />
         </div>
       </div>
     </section>

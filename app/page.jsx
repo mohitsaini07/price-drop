@@ -13,15 +13,45 @@ export default async function Home() {
     const supabase = await createClient();
     const {data: {user}} = await supabase.auth.getUser();
 
-    const product = [];
+    const products = user ? await getProducts(): []
 
   return (
     <div className="min-h-screen">
       <Header user={user} />
       <main className="w-full flex items-center justify-around flex-col">
-        <HeroSection/>
+        <HeroSection user={user}/>
 
-        {user && product.lengkth === 0 && (
+        {/* Features */}
+        <section>
+        {
+          products.length === 0 && (
+            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-16">
+              {
+                FEATURES.map(({icon: Icon, title, description})=> (
+                  <div key={title} className="flex flex-col items-center justify-center">
+                    <Icon className="w-16 h-16 text-primary mb-4" />
+                    <h3 className="text-lg font-semibold mb-2">{title}</h3>
+                    <p className="text-muted-foreground text-sm text-center">{description}</p>
+                  </div>
+                ))
+              }
+            </div>
+          )
+        }
+        </section>
+
+        {
+          user && products.length > 0 && (
+            <section className="max-w-7xl mx-auto px-4 pb-20">
+              <div>
+                <h3>Your tracked products</h3>
+              </div>
+
+            </section>
+          )
+        }
+
+        {user && product.length === 0 && (
           <section className="max-w-3xl mx-auto px-4 pb-20 text-center">
             <div className="bg-white rounded-xl border-2 border-dashed border-gray-300 p-12">
               <TrendingDown className="w-16 h-16 text-gray-400 mx-auto mb-4"/>

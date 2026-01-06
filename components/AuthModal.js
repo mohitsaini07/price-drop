@@ -11,7 +11,7 @@ import {
 import { Button } from "./ui/button";
 import { createClient } from "@/utils/supabase/client";
 
-export function AuthModal({ isOpen, onClose }) {
+export default function AuthModal({ isOpen, onClose }) {
 
     const supabase = createClient()
 

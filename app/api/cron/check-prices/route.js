@@ -53,7 +53,7 @@ export async function POST(request) {
         const newPrice = parseFloat(productData.currentPrice);
         const oldPrice = parseFloat(product.current_price);
 
-        (await supabase)
+        await supabase
           .from("products")
           .update({
             current_price: newPrice,
@@ -65,7 +65,7 @@ export async function POST(request) {
           .eq("id", product.id);
 
         if (oldPrice !== newPrice) {
-          (await supabase).from("price_history").insert({
+          await supabase.from("price_history").insert({
             product_id: product.id,
             price: newPrice,
             currency: productData.currencyCode || product.currency,
@@ -85,10 +85,10 @@ export async function POST(request) {
                 user.email,
                 product,
                 oldPrice,
-                newPrice,
-              )
+                newPrice
+              );
 
-              if(emailResult.success){
+              if(emailResult.success) {
                 results.alertSent++;
               }
             }
@@ -117,5 +117,5 @@ export async function POST(request) {
   }
 }
 
-// curl -X POST https://dealdrop-ai.vercel.app/api/cron/check-prices
-// -H "Authorization: Bearer <cron-secret>"
+// curl -X POST https://pricedropnotify.vercel.app/api/cron/check-prices
+// -H "Authorization: Bearer 1733b75f8d50d849f1d7f5c38066812a9e28f4449845adf67b260ffea5a370c7"

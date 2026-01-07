@@ -141,6 +141,9 @@ export async function getPriceHistory(productId) {
       .select("*")
       .eq("product_id", productId)
       .order("checked_at", { ascending: true });
+
+    if (error) throw error;
+    return data || [];
   } catch (error) {
     console.error("Error fetching price history: ", error);
     return [];

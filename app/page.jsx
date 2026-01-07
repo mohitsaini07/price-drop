@@ -17,24 +17,6 @@ export default async function Home() {
 
     const products = user ? await getProducts() : []
 
-    // const FEATURES = [
-    //   {
-    //     icon: TrendingDown,
-    //     title: "Track prices",
-    //     description: "Get instant price alerts when prices drop."
-    //   },
-    //   {
-    //     icon: TrendingDown,
-    //     title: "Track prices",
-    //     description: "Get instant price alerts when prices drop."
-    //   },
-    //   {
-    //     icon: TrendingDown,
-    //     title: "Track prices",
-    //     description: "Get instant price alerts when prices drop."
-    //   },
-    // ]
-
   return (
     <div className="min-h-screen">
       <Header user={user} />
@@ -63,7 +45,7 @@ export default async function Home() {
         {
           user && products.length > 0 && (
             <section className="w-full max-w-7xl mx-auto px-4 pb-20">
-              <div className="flex items-center justify-between mb-6 border-b border-gray-200 pb-6">
+              <div className="flex items-center justify-between mb-6">
                 <h3 className="text-2xl font-semibold text-gray-900">Your Tracked Products</h3>
                 <span className="text-sm text-gray-500">
                   {products.length} {products.length === 1 ? "product" : "products"}
@@ -77,7 +59,6 @@ export default async function Home() {
                   ))
                 }
               </div>
-
             </section>
           )
         }
@@ -93,8 +74,6 @@ export default async function Home() {
             </div>
           </section>
         )}
-
-
 
         {/* <StatsSection />
         <HowItWorksSection />

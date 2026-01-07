@@ -2,13 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "./ui/card";
+import { Card, CardContent, CardFooter, CardHeader } from "./ui/card";
 import { Badge } from "./ui/badge";
 import {
   ChevronDown,
@@ -19,6 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "./ui/button";
 import Link from "next/link";
+import PriceChart from "./PriceChart";
 
 const ProductCard = ({ product }) => {
   const [showChart, setShowChart] = useState(false);
@@ -38,9 +33,11 @@ const ProductCard = ({ product }) => {
     }
     setDeleting(false);
   };
+
+  console.log(product.id);
   return (
     <div>
-      <Card className="hover:shadow-lg transition-shadow">
+      <Card className="border-none">
         <CardHeader className="pb-3">
           <div className="flex gap-4">
             {product.image_url && (

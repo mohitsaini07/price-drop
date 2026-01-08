@@ -1,5 +1,7 @@
 # 🚀 PriceDrop – Smart Price Tracking Web App
 
+🔗 **Live Demo:** [PriceDrop](https://pricedropnotify.vercel.app)
+
 **PriceDrop** is a full-stack web application that allows users to track product prices and receive instant alerts when prices drop. It automates price monitoring using web scraping and scheduled background jobs, eliminating the need for manual price checks.
 
 Built with **Next.js**, **Shadcn UI**, and **Supabase**, the app integrates **Google Authentication**, **Firecrawl-based web scraping**, **Next.js Server Actions**, and **CRON jobs** for daily automated price checks. Users receive **email notifications** when a product reaches their desired price.
@@ -26,5 +28,4 @@ PriceDrop saves users time by automating deal tracking and demonstrates real-wor
 
 ---
 
-⭐ If you find this project useful, consider giving it a star!
-Live Link -- htttps://pricedropnotify.vercel.app
+⭐ If you find this project useful, consider giving it a star! 

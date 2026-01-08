@@ -22,7 +22,7 @@ export async function POST(request) {
       process.env.SUPABASE_SERVICE_ROLE_KEY
     );
 
-    const { data: products, error: productsError } = (await supabase)
+    const { data: products, error: productsError } = await supabase
       .from("products")
       .select("*");
 
@@ -88,7 +88,7 @@ export async function POST(request) {
                 newPrice
               );
 
-              if(emailResult.success) {
+              if (emailResult.success) {
                 results.alertSent++;
               }
             }

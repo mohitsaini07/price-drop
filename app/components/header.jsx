@@ -11,7 +11,7 @@ export function Header({user}) {
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
             <Tag className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="text-xl font-bold tracking-tight">DealDrop</span>
+          <span className="text-xl font-bold tracking-tight">PriceDrop</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">

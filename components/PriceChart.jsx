@@ -70,9 +70,9 @@ export default function PriceChart({ productId }) {
           <Line
             type="monotone"
             dataKey="price"
-            stroke="#FA5D19"
+            stroke="green"
             strokeWidth={2}
-            dot={{ fill: "#FA5D19", r: 4 }}
+            dot={{ fill: "green", r: 4 }}
             activeDot={{ r: 6 }}
           />
         </LineChart>

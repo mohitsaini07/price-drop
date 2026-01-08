@@ -32,12 +32,11 @@ const ProductCard = ({ product }) => {
       toast.success(result.message || "Product removed successfully!");
     }
     setDeleting(false);
-  };
-
-  console.log(product.id);
+  }
+  
   return (
     <div>
-      <Card className="border-none">
+      <Card className="border border-border bg-card p-8 transition-all hover:border-accent/50 hover:shadow-lg">
         <CardHeader className="pb-3">
           <div className="flex gap-4">
             {product.image_url && (
@@ -53,7 +52,7 @@ const ProductCard = ({ product }) => {
               </h3>
 
               <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold text-green-500">
+                <span className="text-2xl font-semibold tracking-tighter">
                   {product.currency} {product.current_price}
                 </span>
 
@@ -68,25 +67,25 @@ const ProductCard = ({ product }) => {
         <CardContent>
           <div className="flex flex-wrap gap-2">
             <Button
-              variant="outline"
+              variant="default"
               size="sm"
               onClick={() => setShowChart(!showChart)}
-              className="gap-1"
+              className="gap-1 bg-green-50 hover:bg-green-50 text-black"
             >
               {showChart ? (
                 <>
-                  <ChevronUp className="w-4 h-4" />
                   Hide Chart
+                  <ChevronUp className="w-4 h-4" />
                 </>
               ) : (
                 <>
-                  <ChevronDown className="w-4 h-4" />
                   Show Chart
+                  <ChevronDown className="w-4 h-4" />
                 </>
               )}
             </Button>
 
-            <Button variant="outline" size="sm" asChild className="gap-1">
+            <Button variant="default" size="sm" asChild className="gap-1 bg-green-50 hover:bg-green-50 text-black">
               <Link
                 href={product.url}
                 target="_blank"
@@ -101,10 +100,9 @@ const ProductCard = ({ product }) => {
               variant="ghost"
               size="sm"
               onClick={handleDelete}
-              className="text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-50 gap-1"
+              className="text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-50 cursor-pointer"
             >
               <Trash2 className="w-4 h-4" />
-              Remove
             </Button>
           </div>
         </CardContent>

@@ -27,7 +27,9 @@ export function HowItWorksSection() {
       <div className="container mx-auto">
         <div className="mx-auto mb-16 max-w-2xl text-center">
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-balance md:text-4xl lg:text-5xl">
-            How DealDrop works
+            How  <span className="text-accent">
+              PriceDrop
+            </span> works
           </h2>
           <p className="text-lg text-muted-foreground text-balance">
             Three simple steps to unlock massive savings on every purchase

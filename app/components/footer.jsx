@@ -12,7 +12,7 @@ export function Footer() {
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
                 <Tag className="h-5 w-5 text-primary-foreground" />
               </div>
-              <span className="text-xl font-bold">DealDrop</span>
+              <span className="text-xl font-bold">PriceDrop</span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Find the best prices across all major retailers. Save money effortlessly.
@@ -97,7 +97,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-border pt-8 text-center text-sm text-muted-foreground">
-          <p>© 2025 DealDrop. All rights reserved. Built to help you save money.</p>
+          <p>© 2025 PriceDrop. All rights reserved. Built to help you save money.</p>
         </div>
       </div>
     </footer>

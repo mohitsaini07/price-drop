@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "DealDrop - Find the Best Deals Instantly",
+  title: "PriceDrop - Find the Best Deals Instantly",
   description:
     "Paste any product link and instantly discover the lowest prices across all major retailers. Save money effortlessly with DealDrop.",
 };

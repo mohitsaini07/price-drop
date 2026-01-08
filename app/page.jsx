@@ -4,8 +4,6 @@ import { Footer } from "./components/footer";
 import { Header } from "./components/header";
 import { HeroSection } from "./components/hero-section";
 import { HowItWorksSection } from "./components/how-it-works-section";
-import { StatsSection } from "./components/stats-section";
-import { TrendingDown } from "lucide-react";
 import { getProducts } from "./actions";
 import ProductCard from "@/components/ProductCard";
 
@@ -46,8 +44,8 @@ export default async function Home() {
           user && products.length > 0 && (
             <section className="w-full max-w-7xl mx-auto px-4 pb-20">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="text-2xl font-semibold text-gray-900">Your Tracked Products</h3>
-                <span className="text-sm text-gray-500">
+                <h3 className="text-5xl font-extrabold text-gray-900">Your Tracked Products</h3>
+                <span className="text-sm bg-green-100 border border-green-500 text-green-500 rounded-sm px-4 py-2">
                   {products.length} {products.length === 1 ? "product" : "products"}
                 </span>
               </div>
@@ -75,9 +73,8 @@ export default async function Home() {
           </section>
         )}
 
-        {/* <StatsSection />
         <HowItWorksSection />
-        <FeaturesSection /> */}
+        <FeaturesSection />
       </main>
       <Footer />
     </div>

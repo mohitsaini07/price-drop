@@ -4,7 +4,7 @@ import { useState } from "react";
 import { addProduct } from "../actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, Loader2, Sparkles } from "lucide-react";
+import { Loader2, Sparkles } from "lucide-react";
 import {toast} from "sonner"
 import AuthModal from "@/components/AuthModal";
 
@@ -109,20 +109,14 @@ export function HeroSection({user}) {
               >
                 {loading ? (
                   <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> 
+                  <Loader2 className="h-4 w-4 animate-spin" />
                   </>
                 ) : (
                   "Track Price"
                 )}
-                {/* <ArrowRight className="ml-2 h-4 w-4" /> */}
               </Button>
             </div>
           </form>
-
-          {/* Trust indicators */}
-          <p className="text-sm text-muted-foreground">
-            {"No signup required • Free forever • Compare 50+ retailers"}
-          </p>
 
           <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} />
         </div>

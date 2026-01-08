@@ -17,12 +17,12 @@ const AuthButton = ({user}) => {
                     Sign Out
                 </Button>
             </form>
-        )
+        ) 
     }
 
   return (
     <>
-      <Button onClick={()=> setShowAuthModal(true)} variant='default' size="sm" className="text-black bg-transparent hover:bg-green-600 hover:text-white gap-2">
+      <Button onClick={()=> setShowAuthModal(true)} variant='default' size="sm" className="bg-transparent text-black cursor-pointer hover:bg-transparent">
         <LogIn className='w-4 h-4'/>
         Sign In
       </Button>

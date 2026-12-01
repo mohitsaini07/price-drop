@@ -1,0 +1,25 @@
+import { createClient } from "@/utils/supabase/server";
+import { Navbar } from "@/components/landing/Navbar";
+import { HeroSection } from "@/components/landing/HeroSection";
+import { ScrollStorytelling } from "@/components/landing/ScrollStorytelling";
+import { FeaturesGrid } from "@/components/landing/FeaturesGrid";
+import { Footer } from "@/components/landing/Footer";
+
+export default async function LandingPage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Navbar userEmail={user?.email ?? null} />
+      <main>
+        <HeroSection isAuthenticated={Boolean(user)} />
+        <ScrollStorytelling />
+        <FeaturesGrid />
+      </main>
+      <Footer />
+    </div>
+  );
+}

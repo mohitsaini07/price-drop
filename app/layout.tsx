@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, IBM_Plex_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import { Bebas_Neue, IBM_Plex_Sans, Inter, JetBrains_Mono, Playwrite_AU_SA } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -24,10 +24,16 @@ const ibmPlexSans = IBM_Plex_Sans({
 
 const bebasNeue = Bebas_Neue({
   subsets: ["latin"],
-  weight: "400", // Bebas Neue only supports 400
+  weight: "400", 
   variable: "--font-bebas",
   display: "swap",
 });
+
+const playwriteAustralia = Playwrite_AU_SA({
+  weight: ["300", "400"],
+  variable: "--font-playwrite",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   title: "PriceDrop — Real-Time Price Intelligence & Drop Alerts",
@@ -43,9 +49,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${inter.variable} ${jetbrainsMono.variable} ${ibmPlexSans.variable} ${bebasNeue.variable}`}
+      className={`dark ${inter.variable} ${jetbrainsMono.variable} ${ibmPlexSans.variable} ${bebasNeue.variable} ${playwriteAustralia.variable}`}
     >
-      <body className="min-h-screen bg-background antialiased text-foreground">
+      <body className="min-h-screen bg-background antialiased text-foreground font-ibm">
         {children}
         <Toaster richColors theme="dark" position="bottom-right" />
       </body>

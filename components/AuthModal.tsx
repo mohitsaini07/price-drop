@@ -60,7 +60,7 @@ export default function AuthModal({
             onClick={handleGoogleLogin}
             disabled={loading}
             variant="outline"
-            className="w-full gap-2.5 border-border bg-secondary/60 text-foreground hover:bg-secondary cursor-pointer"
+            className="w-full gap-2.5 cursor-pointer hover:opacity-70 duration-100 ease-in-out"
           >
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin" />

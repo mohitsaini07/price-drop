@@ -7,6 +7,13 @@ import { bulkDeleteProducts, bulkToggleAlerts } from "@/app/actions";
 import { AddProductDialog } from "@/components/dashboard/AddProductDialog";
 import { ProductCard } from "@/components/dashboard/ProductCard";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { computePriceDelta } from "@/lib/utils/price";
 import type { Product } from "@/lib/types";
@@ -22,6 +29,7 @@ export function ProductsManager({ products }: ProductsManagerProps) {
   const [sortBy, setSortBy] = useState<string>("newest");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkBusy, setBulkBusy] = useState(false);
+  const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -117,6 +125,7 @@ export function ProductsManager({ products }: ProductsManagerProps) {
     else {
       toast.success(res.message ?? "Deleted selected products.");
       setSelectedIds(new Set());
+      setBulkDeleteOpen(false);
     }
     setBulkBusy(false);
   };
@@ -230,14 +239,10 @@ export function ProductsManager({ products }: ProductsManagerProps) {
                 size="sm"
                 variant="destructive"
                 disabled={bulkBusy}
-                onClick={handleBulkDelete}
+                onClick={() => setBulkDeleteOpen(true)}
                 className="h-7 text-xs"
               >
-                {bulkBusy ? (
-                  <Loader2 className="mr-1 h-3 w-3 animate-spin" />
-                ) : (
-                  <Trash2 className="mr-1 h-3 w-3" />
-                )}
+                <Trash2 className="mr-1 h-3 w-3" />
                 Delete
               </Button>
             </div>
@@ -268,6 +273,45 @@ export function ProductsManager({ products }: ProductsManagerProps) {
           ))}
         </div>
       )}
+
+      {/* Bulk Delete Confirmation Modal */}
+      <Dialog open={bulkDeleteOpen} onOpenChange={setBulkDeleteOpen}>
+        <DialogContent className="border-border bg-card sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>
+              Remove {selectedIds.size}{" "}
+              {selectedIds.size === 1 ? "product" : "products"}?
+            </DialogTitle>
+            <DialogDescription>
+              This will permanently remove the selected products and their
+              recorded price history.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="mt-4 flex justify-end gap-2">
+            <Button
+              variant="ghost"
+              disabled={bulkBusy}
+              onClick={() => setBulkDeleteOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              disabled={bulkBusy}
+              onClick={handleBulkDelete}
+            >
+              {bulkBusy ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Removing...
+                </>
+              ) : (
+                "Remove Selected"
+              )}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

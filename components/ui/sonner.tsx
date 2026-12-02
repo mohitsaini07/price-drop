@@ -1,20 +1,16 @@
-"use client"
+"use client";
 
+import type { CSSProperties } from "react";
 import {
   CircleCheckIcon,
   InfoIcon,
   Loader2Icon,
   OctagonXIcon,
   TriangleAlertIcon,
-} from "lucide-react"
-import { useTheme } from "next-themes"
-import { Toaster as Sonner } from "sonner";
+} from "lucide-react";
+import { Toaster as Sonner, type ToasterProps } from "sonner";
 
-const Toaster = ({
-  ...props
-}) => {
-  const { theme = "system" } = useTheme()
-
+const Toaster = ({ theme = "dark", ...props }: ToasterProps) => {
   return (
     <Sonner
       theme={theme}
@@ -31,11 +27,12 @@ const Toaster = ({
           "--normal-bg": "var(--popover)",
           "--normal-text": "var(--popover-foreground)",
           "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)"
-        }
+          "--border-radius": "var(--radius)",
+        } as CSSProperties
       }
-      {...props} />
+      {...props}
+    />
   );
-}
+};
 
-export { Toaster }
+export { Toaster };

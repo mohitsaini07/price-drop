@@ -44,7 +44,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
 
         <motion.p
           {...fadeUp(0.16)}
-          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-base"
+          className="font-ibm mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-base"
         >
           Paste any supported product URL. PriceDrop extracts live pricing,
           records verified historical ticks, and notifies you the moment your
@@ -59,21 +59,24 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
             <Button
               asChild
               size="lg"
-              className="h-11 bg-emerald-500 px-6 text-emerald-950 hover:bg-emerald-400 font-semibold"
+              className="group relative h-12 overflow-hidden rounded-full bg-emerald-500 px-8 text-base font-semibold text-emerald-950 shadow-lg shadow-emerald-500/20 transition-all duration-300 hover:scale-[1.02] hover:bg-emerald-400 hover:shadow-xl hover:shadow-emerald-500/30"
             >
-              <Link href="/dashboard">
+              <Link
+                href="/dashboard"
+                className="flex items-center gap-2 group/link text-sm"
+              >
                 Start Tracking
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1" />
               </Link>
             </Button>
           ) : (
             <Button
               size="lg"
               onClick={() => setShowAuthModal(true)}
-              className="h-11 rounded-full cursor-pointer bg-emerald-500 px-6 text-emerald-950 hover:bg-emerald-400 font-semibold"
+              className="group relative h-12 overflow-hidden rounded-full bg-emerald-500 px-8 text-base font-semibold text-emerald-950 shadow-lg shadow-emerald-500/20 transition-all duration-300 hover:scale-[1.02] hover:bg-emerald-400 hover:shadow-xl hover:shadow-emerald-500/30"
             >
               Start Tracking
-              <ArrowRight className="ml-2 h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
             </Button>
           )}
 
@@ -81,7 +84,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
             asChild
             variant="outline"
             size="lg"
-            className="h-11 rounded-full border-border bg-secondary/60 px-6 text-foreground hover:bg-secondary hover:text-white"
+            className="h-12 rounded-full border-border bg-secondary/60 px-6 text-foreground hover:bg-secondary hover:text-white"
           >
             <Link href="#workflow">
               Explore Features

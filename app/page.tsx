@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
+import { getUserProfile } from "@/lib/utils/user";
 import { Navbar } from "@/components/landing/Navbar";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { ScrollStorytelling } from "@/components/landing/ScrollStorytelling";
@@ -24,9 +25,11 @@ export default async function LandingPage({
     data: { user },
   } = await supabase.auth.getUser();
 
+  const userProfile = getUserProfile(user);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navbar userEmail={user?.email ?? null} />
+      <Navbar userProfile={userProfile} />
       <main>
         <HeroSection isAuthenticated={Boolean(user)} />
         <ScrollStorytelling />

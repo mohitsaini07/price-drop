@@ -208,7 +208,7 @@ export function ScrollStorytelling() {
       {/* Line-by-Line Editorial Text Reveal */}
       <section
         id="intelligence"
-        className="mx-auto max-w-5xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32"
+        className="mx-auto max-w-5xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32 "
       >
         <p className="mb-6 font-mono text-xs uppercase tracking-widest text-emerald-400">
           Price Intelligence

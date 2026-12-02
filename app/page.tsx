@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { Navbar } from "@/components/landing/Navbar";
 import { HeroSection } from "@/components/landing/HeroSection";
@@ -5,7 +6,19 @@ import { ScrollStorytelling } from "@/components/landing/ScrollStorytelling";
 import { FeaturesGrid } from "@/components/landing/FeaturesGrid";
 import { Footer } from "@/components/landing/Footer";
 
-export default async function LandingPage() {
+export default async function LandingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ code?: string; next?: string }>;
+}) {
+  const params = await searchParams;
+  if (params.code) {
+    const next = params.next ?? "/dashboard";
+    redirect(
+      `/auth/callback?code=${encodeURIComponent(params.code)}&next=${encodeURIComponent(next)}`
+    );
+  }
+
   const supabase = await createClient();
   const {
     data: { user },

@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import {
   Dialog,
@@ -12,19 +12,18 @@ import { Button } from "./ui/button";
 import { createClient } from "@/utils/supabase/client";
 
 export default function AuthModal({ isOpen, onClose }) {
+  const supabase = createClient();
 
-    const supabase = createClient()
+  const handleGoogleLogin = async () => {
+    const { origin } = window.location;
 
-    const handleGoogleLogin = async ()=>{
-        const {origin} = window.location;
-        
-        await supabase.auth.signInWithOAuth({
-            provider: 'google',
-            options: {
-                redirectTo: `${origin}/auth/callback`
-            }
-        })
-    }
+    await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${origin}/auth/callback`,
+      },
+    });
+  };
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogTrigger asChild></DialogTrigger>
@@ -36,7 +35,11 @@ export default function AuthModal({ isOpen, onClose }) {
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-4 py-4">
-          <Button onClick={handleGoogleLogin} variant="outline" className="w-full gap-2 hover:bg-black cursor-pointer">
+          <Button
+            onClick={handleGoogleLogin}
+            variant="outline"
+            className="w-full gap-2 hover:text-white cursor-pointer"
+          >
             <svg
               viewBox="-3 0 262 262"
               xmlns="http://www.w3.org/2000/svg"
@@ -75,4 +78,3 @@ export default function AuthModal({ isOpen, onClose }) {
     </Dialog>
   );
 }
- 

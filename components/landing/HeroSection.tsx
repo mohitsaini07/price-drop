@@ -22,36 +22,33 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
       : {
           initial: { opacity: 0, y: 16 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] as const },
+          transition: {
+            duration: 0.55,
+            delay,
+            ease: [0.16, 1, 0.3, 1] as const,
+          },
         };
 
   return (
     <section className="relative overflow-hidden border-b border-border grid-pattern pt-20 pb-24 md:pt-28 md:pb-32">
       <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <motion.div
-          {...fadeUp(0)}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/70 px-3.5 py-1 text-xs font-medium text-muted-foreground"
-        >
-          <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
-          <span>Precision price monitoring &amp; automated target alerts</span>
-        </motion.div>
-
         <motion.h1
           {...fadeUp(0.08)}
-          className="mx-auto max-w-4xl text-4xl font-bold tracking-tight text-balance text-foreground sm:text-6xl lg:text-7xl"
+          className="font-ibm mx-auto max-w-4xl text-4xl tracking-tight text-balance text-foreground sm:text-8xl"
         >
           Stop overpaying.{" "}
-          <span className="bg-gradient-to-r from-emerald-400 via-emerald-300 to-teal-200 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-emerald-400 via-emerald-300 to-teal-200 bg-clip-text text-transparent">
             Buy at the exact drop.
           </span>
         </motion.h1>
 
         <motion.p
           {...fadeUp(0.16)}
-          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+          className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-base"
         >
-          Paste any supported product URL. PriceDrop extracts live pricing, records
-          verified historical ticks, and notifies you the moment your target price hits.
+          Paste any supported product URL. PriceDrop extracts live pricing,
+          records verified historical ticks, and notifies you the moment your
+          target price hits.
         </motion.p>
 
         <motion.div
@@ -73,7 +70,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
             <Button
               size="lg"
               onClick={() => setShowAuthModal(true)}
-              className="h-11 bg-emerald-500 px-6 text-emerald-950 hover:bg-emerald-400 font-semibold"
+              className="h-11 rounded-full cursor-pointer bg-emerald-500 px-6 text-emerald-950 hover:bg-emerald-400 font-semibold"
             >
               Start Tracking
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -84,11 +81,11 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
             asChild
             variant="outline"
             size="lg"
-            className="h-11 border-border bg-secondary/60 px-6 text-foreground hover:bg-secondary"
+            className="h-11 rounded-full border-border bg-secondary/60 px-6 text-foreground hover:bg-secondary hover:text-white"
           >
             <Link href="#workflow">
               Explore Features
-              <ChevronDown className="ml-2 h-4 w-4 text-muted-foreground" />
+              <ChevronDown className="ml-2 h-4 w-4" />
             </Link>
           </Button>
         </motion.div>
@@ -96,7 +93,10 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
         <HeroDashboardPreview />
       </div>
 
-      <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} />
+      <AuthModal
+        isOpen={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+      />
     </section>
   );
 }

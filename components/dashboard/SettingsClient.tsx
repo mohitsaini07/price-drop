@@ -1,19 +1,21 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
-import { Loader2, Save, Shield } from "lucide-react";
+import { Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
 import { updateNotificationPreferences } from "@/app/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { DigestFrequency, NotificationPreferences } from "@/lib/types";
+import type { UserProfileSummary } from "@/lib/utils/user";
 
 interface SettingsClientProps {
-  userEmail: string;
+  userProfile: UserProfileSummary;
   preferences: NotificationPreferences;
 }
 
-export function SettingsClient({ userEmail, preferences }: SettingsClientProps) {
+export function SettingsClient({ userProfile, preferences }: SettingsClientProps) {
   const [emailEnabled, setEmailEnabled] = useState(preferences.email_enabled);
   const [notifyAnyDrop, setNotifyAnyDrop] = useState(
     preferences.notify_on_any_drop
@@ -66,12 +68,24 @@ export function SettingsClient({ userEmail, preferences }: SettingsClientProps) 
 
       {/* Account Card */}
       <div className="rounded-2xl border border-border bg-card p-6">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
-            <Shield className="h-5 w-5" />
-          </div>
+        <div className="flex items-center gap-3.5">
+          {userProfile.avatarUrl ? (
+            <Image
+              src={userProfile.avatarUrl}
+              alt={userProfile.displayName}
+              width={44}
+              height={44}
+              className="h-11 w-11 rounded-full border border-border object-cover"
+            />
+          ) : (
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-500/10 text-sm font-semibold text-emerald-400">
+              {userProfile.initials}
+            </div>
+          )}
           <div>
-            <h2 className="text-base font-semibold text-foreground">Account</h2>
+            <h2 className="text-base font-semibold text-foreground">
+              {userProfile.displayName}
+            </h2>
             <p className="text-xs text-muted-foreground">
               Authenticated via Google OAuth
             </p>
@@ -80,10 +94,10 @@ export function SettingsClient({ userEmail, preferences }: SettingsClientProps) 
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl border border-border bg-secondary/40 p-3.5">
             <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
-              Notification Email
+              Account Name
             </p>
             <p className="mt-1 text-sm font-medium text-foreground">
-              {userEmail}
+              {userProfile.displayName}
             </p>
           </div>
           <div className="rounded-xl border border-border bg-secondary/40 p-3.5">

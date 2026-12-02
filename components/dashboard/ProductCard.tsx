@@ -83,10 +83,20 @@ export function ProductCard({
   const currentPrice = Number(product.current_price);
   const previousPrice =
     product.previous_price !== null ? Number(product.previous_price) : null;
+  const originalPrice =
+    product.original_price !== null ? Number(product.original_price) : null;
   const lowestPrice =
     product.lowest_price !== null ? Number(product.lowest_price) : currentPrice;
 
   const delta = computePriceDelta(currentPrice, previousPrice);
+  const effectiveOriginalPrice = originalPrice ?? currentPrice;
+  const originalDelta = computePriceDelta(currentPrice, effectiveOriginalPrice);
+  const strikePrice =
+    effectiveOriginalPrice > currentPrice
+      ? effectiveOriginalPrice
+      : previousPrice !== null && previousPrice !== currentPrice
+        ? previousPrice
+        : null;
 
   const handleRetry = async () => {
     setRetrying(true);
@@ -182,18 +192,30 @@ export function ProductCard({
                 {formatPrice(currentPrice, product.currency)}
               </span>
 
-              {previousPrice !== null && previousPrice !== currentPrice && (
-                <span className="font-mono text-xs text-muted-foreground line-through tabular-nums">
-                  {formatPrice(previousPrice, product.currency)}
+              {strikePrice !== null && (
+                <span
+                  title={
+                    originalPrice !== null && originalPrice > currentPrice
+                      ? "Original / MRP price"
+                      : "Previous recorded price"
+                  }
+                  className="font-mono text-xs text-muted-foreground line-through tabular-nums"
+                >
+                  {formatPrice(strikePrice, product.currency)}
                 </span>
               )}
 
-              {delta.direction === "down" && (
+              {delta.direction === "down" ? (
                 <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-mono text-xs font-medium text-emerald-400 tabular-nums">
                   <TrendingDown className="h-3 w-3" />
                   {delta.percentChange}%
                 </span>
-              )}
+              ) : originalDelta.direction === "down" ? (
+                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-mono text-xs font-medium text-emerald-400 tabular-nums">
+                  <TrendingDown className="h-3 w-3" />
+                  {originalDelta.percentChange}%
+                </span>
+              ) : null}
 
               {delta.direction === "up" && (
                 <span className="inline-flex items-center gap-1 rounded-md bg-rose-500/15 px-1.5 py-0.5 font-mono text-xs font-medium text-rose-400 tabular-nums">
@@ -207,13 +229,21 @@ export function ProductCard({
 
       {/* Bottom Metrics & Actions */}
       <div className="mt-5 border-t border-border pt-3.5">
-        <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>
-            Lowest:{" "}
-            <strong className="font-mono font-medium text-foreground tabular-nums">
-              {formatPrice(lowestPrice, product.currency)}
-            </strong>
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+          <div className="flex items-center gap-3">
+            <span>
+              Lowest:{" "}
+              <strong className="font-mono font-medium text-foreground tabular-nums">
+                {formatPrice(lowestPrice, product.currency)}
+              </strong>
+            </span>
+            <span>
+              Original:{" "}
+              <strong className="font-mono font-medium text-foreground tabular-nums">
+                {formatPrice(effectiveOriginalPrice, product.currency)}
+              </strong>
+            </span>
+          </div>
           <span className="font-mono text-[11px]">
             {product.last_successful_check_at
               ? `Checked ${new Date(product.last_successful_check_at).toLocaleDateString()}`

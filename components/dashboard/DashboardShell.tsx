@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,9 +18,10 @@ import {
 import { signOut } from "@/app/actions";
 import { AddProductDialog } from "@/components/dashboard/AddProductDialog";
 import { Button } from "@/components/ui/button";
+import type { UserProfileSummary } from "@/lib/utils/user";
 
 interface DashboardShellProps {
-  userEmail: string;
+  userProfile: UserProfileSummary;
   unreadCount: number;
   children: React.ReactNode;
 }
@@ -33,7 +35,7 @@ const NAV_ITEMS = [
 ];
 
 export function DashboardShell({
-  userEmail,
+  userProfile,
   unreadCount,
   children,
 }: DashboardShellProps) {
@@ -102,8 +104,27 @@ export function DashboardShell({
       </div>
 
       <div className="border-t border-border p-4">
-        <p className="truncate text-xs font-medium text-foreground">{userEmail}</p>
-        <p className="mt-0.5 text-[11px] text-muted-foreground">Personal Workspace</p>
+        <div className="flex items-center gap-3">
+          {userProfile.avatarUrl ? (
+            <Image
+              src={userProfile.avatarUrl}
+              alt={userProfile.displayName}
+              width={36}
+              height={36}
+              className="h-9 w-9 shrink-0 rounded-full border border-border object-cover"
+            />
+          ) : (
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15 text-xs font-semibold text-emerald-300">
+              {userProfile.initials}
+            </div>
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-medium text-foreground">
+              {userProfile.displayName}
+            </p>
+            <p className="text-[11px] text-muted-foreground">Personal Workspace</p>
+          </div>
+        </div>
         <form action={signOut} className="mt-3">
           <Button
             type="submit"

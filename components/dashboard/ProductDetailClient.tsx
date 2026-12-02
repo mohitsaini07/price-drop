@@ -55,12 +55,22 @@ export function ProductDetailClient({
   const currentPrice = Number(product.current_price);
   const previousPrice =
     product.previous_price !== null ? Number(product.previous_price) : null;
+  const originalPrice =
+    product.original_price !== null ? Number(product.original_price) : null;
   const lowestPrice =
     product.lowest_price !== null ? Number(product.lowest_price) : currentPrice;
   const highestPrice =
     product.highest_price !== null ? Number(product.highest_price) : currentPrice;
 
   const delta = computePriceDelta(currentPrice, previousPrice);
+  const effectiveOriginalPrice = originalPrice ?? currentPrice;
+  const originalDelta = computePriceDelta(currentPrice, effectiveOriginalPrice);
+  const strikePrice =
+    effectiveOriginalPrice > currentPrice
+      ? effectiveOriginalPrice
+      : previousPrice !== null && previousPrice !== currentPrice
+        ? previousPrice
+        : null;
 
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -168,18 +178,23 @@ export function ProductDetailClient({
                 {formatPrice(currentPrice, product.currency)}
               </span>
 
-              {previousPrice !== null && previousPrice !== currentPrice && (
+              {strikePrice !== null && (
                 <span className="font-mono text-sm text-muted-foreground line-through tabular-nums">
-                  {formatPrice(previousPrice, product.currency)}
+                  {formatPrice(strikePrice, product.currency)}
                 </span>
               )}
 
-              {delta.direction === "down" && (
+              {delta.direction === "down" ? (
                 <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-xs font-medium text-emerald-400">
                   <TrendingDown className="h-3.5 w-3.5" />
                   {delta.percentChange}% ({formatPrice(delta.diff, product.currency)})
                 </span>
-              )}
+              ) : originalDelta.direction === "down" ? (
+                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-xs font-medium text-emerald-400">
+                  <TrendingDown className="h-3.5 w-3.5" />
+                  {originalDelta.percentChange}% off original
+                </span>
+              ) : null}
 
               {delta.direction === "up" && (
                 <span className="inline-flex items-center gap-1 rounded-md bg-rose-500/15 px-2 py-0.5 font-mono text-xs font-medium text-rose-400">
@@ -213,9 +228,7 @@ export function ProductDetailClient({
               Original / MRP
             </p>
             <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-foreground">
-              {product.original_price !== null
-                ? formatPrice(Number(product.original_price), product.currency)
-                : "—"}
+              {formatPrice(effectiveOriginalPrice, product.currency)}
             </p>
           </div>
           <div className="rounded-xl border border-border bg-secondary/40 p-3.5">

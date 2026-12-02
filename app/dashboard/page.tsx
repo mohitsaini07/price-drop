@@ -15,7 +15,7 @@ import {
 } from "@/lib/services/products";
 import { computePriceDelta, formatPrice } from "@/lib/utils/price";
 import { AddProductDialog } from "@/components/dashboard/AddProductDialog";
-import { PriceHistoryChart } from "@/components/dashboard/PriceHistoryChart";
+import { OverviewPriceChart } from "@/components/dashboard/OverviewPriceChart";
 import { ProductCard } from "@/components/dashboard/ProductCard";
 import { Button } from "@/components/ui/button";
 import { getUserProfile } from "@/lib/utils/user";
@@ -51,9 +51,6 @@ export default async function DashboardOverviewPage() {
         new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime()
     )
     .slice(0, 4);
-
-  // Aggregate recent price history for overview chart (latest product or combined ticks)
-  const overviewHistory = allHistory.slice(-30);
 
   return (
     <div className="space-y-8">
@@ -159,27 +156,7 @@ export default async function DashboardOverviewPage() {
           {/* Price Movement + Recent Activity */}
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="rounded-2xl border border-border bg-card p-6 lg:col-span-8">
-              <div className="mb-4 flex items-center justify-between">
-                <div>
-                  <h2 className="text-base font-semibold text-foreground">
-                    Recorded Price Movement
-                  </h2>
-                  <p className="text-xs text-muted-foreground">
-                    Latest {overviewHistory.length} verified price ticks across your catalog
-                  </p>
-                </div>
-                <Link
-                  href="/dashboard/history"
-                  className="text-xs font-medium text-emerald-400 hover:underline"
-                >
-                  Full ledger
-                </Link>
-              </div>
-              <PriceHistoryChart
-                history={overviewHistory}
-                currency={stats.primaryCurrency}
-                height={250}
-              />
+              <OverviewPriceChart products={products} history={allHistory} />
             </div>
 
             <div className="rounded-2xl border border-border bg-card p-6 lg:col-span-4">

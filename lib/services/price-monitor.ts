@@ -197,10 +197,12 @@ export async function runScheduledPriceChecks(
   );
 
   try {
+    const staleCutoff = new Date(now.getTime() - 4 * 60 * 60 * 1000).toISOString();
     const { data: products, error } = await adminClient
       .from("products")
       .select("*")
       .in("tracking_status", ["active", "error"])
+      .or(`last_checked_at.is.null,last_checked_at.lt.${staleCutoff}`)
       .order("last_checked_at", { ascending: true, nullsFirst: true })
       .limit(50);
 

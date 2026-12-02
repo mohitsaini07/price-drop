@@ -92,6 +92,9 @@ export async function sendPriceDropAlert(
               <div style="text-align:center;">
                 <a href="${safeUrl}" style="display:inline-block;background-color:#10b981;color:#052e16;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">View Product</a>
               </div>
+              <p style="margin:16px 0 0;text-align:center;font-size:12px;color:#71717a;">
+                <a href="${escapeHtml((process.env.NEXT_PUBLIC_SITE_URL || "https://pricedropnotify.vercel.app").replace(/\/$/, ""))}/dashboard/products/${escapeHtml(product.id)}" style="color:#a1a1aa;text-decoration:underline;">Manage target price &amp; alerts</a>
+              </p>
             </td>
           </tr>
           <tr>

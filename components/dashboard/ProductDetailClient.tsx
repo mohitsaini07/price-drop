@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { retryProductCheck, updateProductSettings } from "@/app/actions";
+import { ExportHistoryButton } from "@/components/dashboard/ExportHistoryButton";
 import { PriceHistoryChart } from "@/components/dashboard/PriceHistoryChart";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -247,7 +248,7 @@ export function ProductDetailClient({
       {/* Chart + Alert Controls */}
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="rounded-2xl border border-border bg-card p-6 lg:col-span-8">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-foreground">
                 Price History
@@ -257,6 +258,16 @@ export function ProductDetailClient({
                 {history.length === 1 ? "entry" : "entries"}
               </p>
             </div>
+            <ExportHistoryButton
+              rows={history.map((h) => ({
+                product_name: product.name,
+                domain: product.domain,
+                price: Number(h.price),
+                currency: h.currency,
+                checked_at: h.checked_at,
+              }))}
+              filename={`${product.domain}-price-history.csv`}
+            />
           </div>
           <PriceHistoryChart
             history={history}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LineChart } from "lucide-react";
 import { getAllUserPriceHistory } from "@/lib/services/products";
 import { formatPrice } from "@/lib/utils/price";
+import { ExportHistoryButton } from "@/components/dashboard/ExportHistoryButton";
 
 export default async function PriceHistoryPage() {
   const history = await getAllUserPriceHistory();
@@ -9,13 +10,16 @@ export default async function PriceHistoryPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Price History
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Chronological ledger of verified price changes across all tracked products.
-        </p>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+            Price History
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Chronological ledger of verified price changes across all tracked products.
+          </p>
+        </div>
+        <ExportHistoryButton rows={sorted} />
       </div>
 
       {sorted.length === 0 ? (

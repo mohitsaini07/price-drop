@@ -59,7 +59,7 @@ export async function checkSingleProductPrice(
         currency: scraped.currencyCode || product.currency,
         current_price: newPrice,
         previous_price: priceChanged ? oldPrice : product.previous_price,
-        original_price: scraped.originalPrice ?? product.original_price,
+        original_price: scraped.originalPrice ?? product.original_price ?? newPrice,
         lowest_price: updatedLowest,
         highest_price: updatedHighest,
         availability: scraped.availability,

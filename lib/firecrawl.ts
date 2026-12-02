@@ -90,7 +90,7 @@ export async function scrapeProduct(rawUrl: string): Promise<ScrapedProductData>
     productName: extracted.productName.trim().slice(0, 300),
     currentPrice,
     originalPrice:
-      originalPrice !== null && originalPrice > currentPrice ? originalPrice : null,
+      originalPrice !== null && originalPrice >= currentPrice ? originalPrice : null,
     currencyCode: normalizeCurrency(extracted.currencyCode),
     productImageUrl: sanitizeImageUrl(extracted.productImageUrl),
     availability: normalizeAvailability(extracted.availability),

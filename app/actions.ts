@@ -109,7 +109,7 @@ export async function addProduct(formData: FormData) {
         name: scraped.productName,
         current_price: scraped.currentPrice,
         previous_price: null,
-        original_price: scraped.originalPrice,
+        original_price: scraped.originalPrice ?? scraped.currentPrice,
         lowest_price: scraped.currentPrice,
         highest_price: scraped.originalPrice
           ? Math.max(scraped.originalPrice, scraped.currentPrice)

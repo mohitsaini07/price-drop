@@ -1,5 +1,7 @@
+import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { getUserNotificationPreferences } from "@/lib/services/products";
+import { getUserProfile } from "@/lib/utils/user";
 import { SettingsClient } from "@/components/dashboard/SettingsClient";
 
 export default async function SettingsPage() {
@@ -8,11 +10,16 @@ export default async function SettingsPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
+  const userProfile = getUserProfile(user);
+  if (!userProfile) {
+    redirect("/");
+  }
+
   const preferences = await getUserNotificationPreferences();
 
   return (
     <SettingsClient
-      userEmail={user?.email ?? ""}
+      userProfile={userProfile}
       preferences={
         preferences ?? {
           user_id: user?.id ?? "",

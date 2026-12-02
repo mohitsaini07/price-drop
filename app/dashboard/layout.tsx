@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import { getUserNotifications } from "@/lib/services/products";
+import { getUserProfile } from "@/lib/utils/user";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 
 export default async function DashboardLayout({
@@ -13,7 +14,8 @@ export default async function DashboardLayout({
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) {
+  const userProfile = getUserProfile(user);
+  if (!userProfile) {
     redirect("/");
   }
 
@@ -21,10 +23,7 @@ export default async function DashboardLayout({
   const unreadCount = notifications.filter((n) => !n.is_read).length;
 
   return (
-    <DashboardShell
-      userEmail={user.email ?? "Signed-in User"}
-      unreadCount={unreadCount}
-    >
+    <DashboardShell userProfile={userProfile} unreadCount={unreadCount}>
       {children}
     </DashboardShell>
   );

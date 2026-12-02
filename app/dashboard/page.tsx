@@ -18,6 +18,7 @@ import { AddProductDialog } from "@/components/dashboard/AddProductDialog";
 import { PriceHistoryChart } from "@/components/dashboard/PriceHistoryChart";
 import { ProductCard } from "@/components/dashboard/ProductCard";
 import { Button } from "@/components/ui/button";
+import { getUserProfile } from "@/lib/utils/user";
 import { createClient } from "@/utils/supabase/server";
 
 export default async function DashboardOverviewPage() {
@@ -25,6 +26,8 @@ export default async function DashboardOverviewPage() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  const userProfile = getUserProfile(user);
 
   const [products, allHistory, notifications] = await Promise.all([
     getUserProducts(),
@@ -63,7 +66,9 @@ export default async function DashboardOverviewPage() {
           <p className="mt-1 text-sm text-muted-foreground">
             Monitoring {stats.totalTracked} tracked{" "}
             {stats.totalTracked === 1 ? "product" : "products"} for{" "}
-            <span className="text-foreground">{user?.email}</span>
+            <span className="font-medium text-foreground">
+              {userProfile?.displayName ?? "you"}
+            </span>
           </p>
         </div>
         <div className="flex items-center gap-2.5">

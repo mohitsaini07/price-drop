@@ -51,12 +51,12 @@ function MetricCard({
     <article
       className={`group relative overflow-hidden rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/25 ${
         featured
-          ? "border-emerald-500/20 bg-gradient-to-br from-emerald-500/[0.10] via-card to-card"
+          ? "border-emerald-500/20 bg-linear-to-br from-emerald-500/10 via-card to-card"
           : "border-border bg-card"
       }`}
     >
       {featured && (
-        <div className="pointer-events-none absolute -right-12 -top-16 h-36 w-36 rounded-full bg-emerald-400/[0.09] blur-3xl" />
+        <div className="pointer-events-none absolute -right-12 -top-16 h-36 w-36 rounded-full bg-emerald-400/9 blur-3xl" />
       )}
 
       <div className="relative flex items-center justify-between gap-3">
@@ -292,7 +292,7 @@ export default async function DashboardOverviewPage() {
                   <p className="mt-4 text-sm font-medium text-foreground">
                     No alerts yet
                   </p>
-                  <p className="mt-1 max-w-[210px] text-xs leading-5 text-muted-foreground">
+                  <p className="mt-1 max-w-52.5 text-xs leading-5 text-muted-foreground">
                     Price notifications will appear here when tracked products meet your alert conditions.
                   </p>
                 </div>

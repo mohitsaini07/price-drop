@@ -157,7 +157,7 @@ export function Navbar({ userProfile }: NavbarProps) {
           >
             <nav
               aria-label="Main navigation"
-              className="grid h-[76px] grid-cols-[1fr_auto_1fr] items-center"
+              className="flex items-center justify-between h-19"
             >
 
               {/* ---------------------------------

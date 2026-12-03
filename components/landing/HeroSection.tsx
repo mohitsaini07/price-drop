@@ -197,7 +197,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
         {/* CTA buttons */}
         <motion.div
           {...fadeUp(0.7)}
-          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+          className="mt-9 flex items-center justify-center sm:flex-row flex-col gap-3"
         >
           {/* Primary CTA */}
           <motion.div
@@ -210,7 +210,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
               <Button
                 asChild
                 size="lg"
-                className="group h-12 w-full rounded-full bg-emerald-500 px-8 text-base font-semibold text-emerald-950 shadow-[0_4px_30px_rgba(16,185,129,0.18)] transition-all duration-300 hover:bg-emerald-400 hover:shadow-[0_8px_40px_rgba(16,185,129,0.3)] sm:w-auto"
+                className="group h-12 w-3xl rounded-full bg-emerald-500 px-8 text-sm sm:text-base font-semibold text-emerald-950 shadow-[0_4px_30px_rgba(16,185,129,0.18)] transition-all duration-300 hover:bg-emerald-400 hover:shadow-[0_8px_40px_rgba(16,185,129,0.3)] sm:w-auto"
               >
                 <Link href="/dashboard">
                   Start Tracking
@@ -221,7 +221,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
               <Button
                 size="lg"
                 onClick={() => setShowAuthModal(true)}
-                className="group h-12 w-full rounded-full bg-emerald-500 px-8 text-base font-semibold text-emerald-950 shadow-[0_4px_30px_rgba(16,185,129,0.18)] transition-all duration-300 hover:bg-emerald-400 hover:shadow-[0_8px_40px_rgba(16,185,129,0.3)] sm:w-auto"
+                className="group h-12 w-3xs rounded-full bg-emerald-500 px-8 text-sm sm:text-base font-semibold text-emerald-950 shadow-[0_4px_30px_rgba(16,185,129,0.18)] transition-all duration-300 hover:bg-emerald-400 hover:shadow-[0_8px_40px_rgba(16,185,129,0.3)] sm:w-auto"
               >
                 Start Tracking
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -240,7 +240,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
               asChild
               variant="outline"
               size="lg"
-              className="group h-12 w-full rounded-full border-border bg-secondary/50 px-7 text-foreground transition-all duration-300 hover:border-emerald-500/30 hover:bg-secondary hover:text-white sm:w-auto"
+              className="group h-12 w-max rounded-full border-border bg-secondary/50 px-7 text-sm sm:text-base text-foreground transition-all duration-300 hover:border-emerald-500/30 hover:bg-secondary hover:text-white sm:w-auto"
             >
               <Link href="#workflow">
                 Explore Features

@@ -714,7 +714,7 @@ export function ScrollStorytelling() {
                         data-active={index === 0 ? "true" : "false"}
                         className="workflow-progress-item flex items-center gap-4 text-muted-foreground transition-colors duration-300 data-[active=true]:text-foreground"
                       >
-                        <span className="relative z-10 flex h-[27px] w-[27px] shrink-0 items-center justify-center rounded-full border border-border bg-background font-mono text-[9px] transition-all duration-300 data-[active=true]:border-emerald-400/50 data-[active=true]:bg-emerald-400/10 data-[active=true]:text-emerald-400">
+                        <span className="relative z-10 flex h-6.75 w-6.75 shrink-0 items-center justify-center rounded-full border border-border bg-background font-mono text-[9px] transition-all duration-300 data-[active=true]:border-emerald-400/50 data-[active=true]:bg-emerald-400/10 data-[active=true]:text-emerald-400">
                           {item.step}
                         </span>
 
@@ -755,7 +755,7 @@ export function ScrollStorytelling() {
                     className="workflow-step-card group relative isolate overflow-hidden rounded-[26px] border border-border bg-card/75 p-5 transition-colors duration-300 hover:border-emerald-400/25 hover:bg-card sm:p-7 lg:p-8"
                   >
                     {/* Background number */}
-                    <span className="pointer-events-none absolute -right-1 -top-8 -z-10 select-none font-mono text-[145px] font-bold leading-none tracking-tighter text-foreground/[0.025] transition-colors duration-500 group-hover:text-emerald-400/[0.05]">
+                    <span className="pointer-events-none absolute -right-1 -top-8 -z-10 select-none font-mono text-[145px] font-bold leading-none tracking-tighter text-foreground/25 transition-colors duration-500 group-hover:text-emerald-400/5">
                       {item.step}
                     </span>
 
@@ -764,7 +764,7 @@ export function ScrollStorytelling() {
                       {/* Step description */}
                       <div className="relative">
                         <div className="flex items-center gap-2.5">
-                          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/[0.08] text-emerald-400 transition-all duration-300 group-hover:border-emerald-400/35 group-hover:bg-emerald-400/[0.13]">
+                          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/8 text-emerald-400 transition-all duration-300 group-hover:border-emerald-400/35 group-hover:bg-emerald-400/13">
                             <Icon className="h-4 w-4" />
                           </div>
 
@@ -796,7 +796,7 @@ export function ScrollStorytelling() {
                     </div>
 
                     {/* Bottom accent */}
-                    <div className="pointer-events-none absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-emerald-400/70 to-transparent transition-all duration-700 group-hover:w-full" />
+                    <div className="pointer-events-none absolute bottom-0 left-0 h-px w-0 bg-linear-to-r from-emerald-400/70 to-transparent transition-all duration-700 group-hover:w-full" />
                   </article>
                 );
               })}
@@ -809,7 +809,7 @@ export function ScrollStorytelling() {
           SECTION 02 — SIDEWAYS TYPOGRAPHY
       =============================================== */}
 
-      <section className="marquee-section relative overflow-hidden border-y border-border bg-secondary/[0.12] py-12 sm:py-16">
+      <section className="marquee-section relative overflow-hidden border-y border-border bg-secondary/12 py-12 sm:py-16">
         <div className="mb-7 flex items-center justify-center gap-3 sm:mb-9">
           <span className="h-px w-6 bg-emerald-400/60" />
           <span className="font-mono text-[9px] tracking-[0.2em] text-muted-foreground">
@@ -842,7 +842,7 @@ export function ScrollStorytelling() {
                     className={`font-display text-4xl font-semibold tracking-[-0.055em] sm:text-6xl lg:text-7xl ${
                       index === 3
                         ? "text-emerald-400/75"
-                        : "text-foreground/[0.17]"
+                        : "text-foreground/17"
                     }`}
                   >
                     {word}
@@ -908,7 +908,7 @@ export function ScrollStorytelling() {
                         index < 2
                           ? "text-muted-foreground/60"
                           : index === 4
-                            ? "bg-gradient-to-r from-emerald-400 via-emerald-300 to-teal-200 bg-clip-text text-transparent"
+                            ? "bg-linear-to-r from-emerald-400 via-emerald-300 to-teal-200 bg-clip-text text-transparent"
                             : "text-foreground"
                       }`}
                     >

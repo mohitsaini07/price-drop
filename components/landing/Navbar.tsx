@@ -400,14 +400,6 @@ export function Navbar({ userProfile }: NavbarProps) {
                     <button
                       type="button"
                       onClick={() => setShowAuthModal(true)}
-                      className="hidden text-xs font-medium text-muted-foreground transition-colors hover:text-foreground sm:block"
-                    >
-                      Sign in
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setShowAuthModal(true)}
                       className="group flex h-10 items-center gap-2 bg-emerald-400 px-4 text-xs font-semibold text-emerald-950 transition-all duration-300 hover:bg-emerald-300"
                     >
                       <span>Start tracking</span>

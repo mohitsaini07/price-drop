@@ -1,9 +1,25 @@
+
 "use client";
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Bell, CheckCircle2, LineChart, Link2, ScanSearch } from "lucide-react";
+import {
+  Activity,
+  ArrowRight,
+  Bell,
+  Check,
+  CheckCircle2,
+  Clock3,
+  Link2,
+  LockKeyhole,
+  Package,
+  ScanSearch,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  TrendingDown,
+} from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,6 +31,7 @@ const WORKFLOW_STEPS = [
       "Drop any product link from supported retailers. URLs are normalized and checked against duplicates automatically.",
     icon: Link2,
     badge: "URL Validation & Dedup",
+    visual: "url",
   },
   {
     step: "02",
@@ -23,14 +40,16 @@ const WORKFLOW_STEPS = [
       "Structured extraction captures the title, product image, current price, original MRP, currency, and stock availability.",
     icon: ScanSearch,
     badge: "Structured Extraction",
+    visual: "extract",
   },
   {
     step: "03",
     title: "Monitor price changes",
     description:
       "Scheduled checks record every verified price change with timestamps, lowest/highest bounds, and failure retries.",
-    icon: LineChart,
+    icon: TrendingDown,
     badge: "Real Historical Ticks",
+    visual: "monitor",
   },
   {
     step: "04",
@@ -39,6 +58,7 @@ const WORKFLOW_STEPS = [
       "Configure target prices or minimum drop percentages. Idempotent delivery ensures you never get duplicate alerts.",
     icon: Bell,
     badge: "Smart Target Alerts",
+    visual: "notify",
   },
   {
     step: "05",
@@ -47,8 +67,9 @@ const WORKFLOW_STEPS = [
       "Compare current price against recorded lows and highs before clicking through to buy with confidence.",
     icon: CheckCircle2,
     badge: "Verified Savings",
+    visual: "decision",
   },
-];
+] as const;
 
 const EDITORIAL_LINES = [
   "Retailers shift prices quietly.",

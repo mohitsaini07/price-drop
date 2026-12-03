@@ -41,13 +41,12 @@
 
 @theme inline {
   --font-sans:
-    var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display:
+    var(--font-space-grotesk), var(--font-geist), ui-sans-serif, system-ui,
+    -apple-system, sans-serif;
   --font-mono:
     var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-ibm:
-    var(--font-ibm-plex), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-bebas: var(--font-bebas);
-  --font-playwrite: var(--font-playwrite);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

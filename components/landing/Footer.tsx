@@ -44,7 +44,7 @@ export function Footer() {
 
         {/* Massive Branding Text (like TURION in the image) */}
         <div className="relative mb-12 select-none">
-          <h2 className="font-playwrite font-extrabold text-[10vw] md:text-[10vw] lg:text-[12vw] leading-none tracking-tight text-foreground opacity-90">
+          <h2 className="font-display font-bold text-[10vw] md:text-[10vw] lg:text-[12vw] leading-none tracking-tighter text-foreground opacity-90">
             PriceDrop
           </h2>
         </div>

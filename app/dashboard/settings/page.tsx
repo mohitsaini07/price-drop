@@ -1,14 +1,13 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/utils/supabase/server";
-import { getUserNotificationPreferences } from "@/lib/services/products";
+import {
+  getAuthenticatedContext,
+  getUserNotificationPreferences,
+} from "@/lib/services/products";
 import { getUserProfile } from "@/lib/utils/user";
 import { SettingsClient } from "@/components/dashboard/SettingsClient";
 
 export default async function SettingsPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { user } = await getAuthenticatedContext();
 
   const userProfile = getUserProfile(user);
   if (!userProfile) {

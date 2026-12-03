@@ -14,6 +14,7 @@ import {
 import {
   computeDashboardStats,
   getAllUserPriceHistory,
+  getAuthenticatedContext,
   getUserNotifications,
   getUserProducts,
 } from "@/lib/services/products";
@@ -23,7 +24,6 @@ import { OverviewPriceChart } from "@/components/dashboard/OverviewPriceChart";
 import { ProductCard } from "@/components/dashboard/ProductCard";
 import { Button } from "@/components/ui/button";
 import { getUserProfile } from "@/lib/utils/user";
-import { createClient } from "@/utils/supabase/server";
 
 function MetricCard({
   label,
@@ -113,10 +113,7 @@ function SectionHeading({
 }
 
 export default async function DashboardOverviewPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { user } = await getAuthenticatedContext();
 
   const userProfile = getUserProfile(user);
 

@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/utils/supabase/server";
-import { getUserNotifications } from "@/lib/services/products";
+import { getAuthenticatedContext, getUserNotifications } from "@/lib/services/products";
 import { getUserProfile } from "@/lib/utils/user";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 
@@ -9,10 +8,7 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { user } = await getAuthenticatedContext();
 
   const userProfile = getUserProfile(user);
   if (!userProfile) {

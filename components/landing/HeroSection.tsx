@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronDown, Sparkles, TrendingDown } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import AuthModal from "@/components/AuthModal";
 import { HeroDashboardPreview } from "@/components/landing/HeroDashboardPreview";

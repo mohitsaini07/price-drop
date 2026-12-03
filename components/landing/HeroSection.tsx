@@ -187,7 +187,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
         {/* Description */}
         <motion.p
           {...fadeUp(0.55)}
-          className="mx-auto mt-7 max-w-2xl text-pretty text-base leading-8 text-muted-foreground sm:text-base"
+          className="mx-auto mt-5 sm:mt-7 sm:max-w-2xl text-pretty text-sm leading-6 sm:leading-8 text-muted-foreground sm:text-base"
         >
           Paste any supported product URL. PriceDrop extracts live pricing,
           records verified historical ticks, and notifies you the moment your

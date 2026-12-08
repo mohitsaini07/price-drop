@@ -1,13 +1,19 @@
+
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { Loader2, Save } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Check, Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
+
 import { updateNotificationPreferences } from "@/app/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { DigestFrequency, NotificationPreferences } from "@/lib/types";
+
+import type {
+  DigestFrequency,
+  NotificationPreferences,
+} from "@/lib/types";
 import type { UserProfileSummary } from "@/lib/utils/user";
 
 interface SettingsClientProps {

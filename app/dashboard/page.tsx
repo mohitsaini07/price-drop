@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -25,53 +26,65 @@ import { ProductCard } from "@/components/dashboard/ProductCard";
 import { Button } from "@/components/ui/button";
 import { getUserProfile } from "@/lib/utils/user";
 
+const metricStyles = {
+  neutral: {
+    icon: "bg-secondary text-muted-foreground",
+    value: "text-foreground",
+  },
+  green: {
+    icon: "bg-emerald-500/10 text-emerald-400",
+    value: "text-emerald-400",
+  },
+  amber: {
+    icon: "bg-amber-500/10 text-amber-400",
+    value: "text-amber-400",
+  },
+  rose: {
+    icon: "bg-rose-500/10 text-rose-400",
+    value: "text-rose-400",
+  },
+};
+
 function MetricCard({
   label,
   value,
   detail,
   icon: Icon,
-  accent,
+  accent = "neutral",
   featured = false,
 }: {
   label: string;
   value: string | number;
   detail: string;
   icon: LucideIcon;
-  accent: "neutral" | "green" | "amber" | "rose";
+  accent?: keyof typeof metricStyles;
   featured?: boolean;
 }) {
-  const accents = {
-    neutral: "text-muted-foreground bg-secondary border-border",
-    green: "text-emerald-400 bg-emerald-500/[0.08] border-emerald-500/15",
-    amber: "text-amber-400 bg-amber-500/[0.08] border-amber-500/15",
-    rose: "text-rose-400 bg-rose-500/[0.08] border-rose-500/15",
-  };
+  const style = metricStyles[accent];
 
   return (
     <article
-      className={`group relative overflow-hidden rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/25 ${
-        featured
-          ? "border-emerald-500/20 bg-linear-to-br from-emerald-500/10 via-card to-card"
-          : "border-border bg-card"
+      className={`relative flex min-h-[142px] flex-col justify-between p-4 transition-colors sm:p-5 ${
+        featured ? "bg-emerald-500/[0.035]" : "bg-card"
       }`}
     >
-      {featured && (
-        <div className="pointer-events-none absolute -right-12 -top-16 h-36 w-36 rounded-full bg-emerald-400/9 blur-3xl" />
-      )}
-
-      <div className="relative flex items-center justify-between gap-3">
-        <p className="text-xs font-medium text-muted-foreground">{label}</p>
-        <span className={`flex h-9 w-9 items-center justify-center rounded-xl border ${accents[accent]}`}>
-          <Icon className="h-4 w-4" />
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[12px] font-medium text-muted-foreground">
+          {label}
+        </p>
+        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${style.icon}`}>
+          <Icon className="h-4 w-4" strokeWidth={1.8} />
         </span>
       </div>
 
-      <p className={`relative mt-5 truncate font-mono text-[30px] font-semibold leading-none tracking-[-0.055em] tabular-nums ${featured ? "text-emerald-300" : "text-foreground"}`}>
-        {value}
-      </p>
-      <p className="relative mt-3 text-[11px] leading-relaxed text-muted-foreground">
-        {detail}
-      </p>
+      <div className="mt-5 min-w-0">
+        <p className={`truncate text-[25px] font-semibold leading-none tracking-[-0.055em] tabular-nums sm:text-[29px] ${style.value}`}>
+          {value}
+        </p>
+        <p className="mt-2.5 text-[11px] leading-relaxed text-muted-foreground">
+          {detail}
+        </p>
+      </div>
     </article>
   );
 }
@@ -82,27 +95,26 @@ function SectionHeading({
   href,
   linkLabel,
 }: {
-  eyebrow?: string;
+  eyebrow: string;
   title: string;
   href?: string;
   linkLabel?: string;
 }) {
   return (
-    <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+    <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        {eyebrow && (
-          <p className="mb-2 font-mono text-[9px] font-medium tracking-[0.18em] text-emerald-400">
-            {eyebrow}
-          </p>
-        )}
-        <h2 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+        <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          {eyebrow}
+        </p>
+        <h2 className="text-lg font-semibold tracking-tight text-foreground">
           {title}
         </h2>
       </div>
+
       {href && linkLabel && (
         <Link
           href={href}
-          className="group inline-flex w-fit items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-emerald-400"
+          className="group inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-emerald-400"
         >
           {linkLabel}
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -114,7 +126,6 @@ function SectionHeading({
 
 export default async function DashboardOverviewPage() {
   const { user } = await getAuthenticatedContext();
-
   const userProfile = getUserProfile(user);
 
   const [products, allHistory, notifications] = await Promise.all([

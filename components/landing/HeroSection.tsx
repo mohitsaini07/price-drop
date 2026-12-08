@@ -13,105 +13,6 @@ interface HeroSectionProps {
   isAuthenticated: boolean;
 }
 
-const headlineContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-    },
-  },
-};
-
-const headlineLineVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.035,
-      delayChildren: 0.06,
-    },
-  },
-};
-
-const letterVariants = {
-  hidden: {
-    opacity: 0,
-    y: 28,
-    rotateX: -65,
-    filter: "blur(6px)",
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    rotateX: 0,
-    filter: "blur(0px)",
-    transition: {
-      type: "spring",
-      stiffness: 180,
-      damping: 19,
-    },
-  },
-};
-
-// Animates individual headline characters.
-
-function AnimatedLetters({
-  text,
-  className,
-  reducedMotion,
-  delay = 0,
-  gradient = false,
-}: {
-  text: string;
-  className?: string;
-  reducedMotion: boolean;
-  delay?: number;
-  gradient?: boolean;
-}) {
-  return (
-    <span className={className} aria-hidden="true">
-      {Array.from(text).map((char, index) => {
-        const letter = char === " " ? "\u00A0" : char;
-
-        const gradientStyle = gradient
-          ? {
-              backgroundImage:
-                "linear-gradient(90deg, #34d399, #6ee7b7, #99f6e4)",
-              backgroundClip: "text",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }
-          : undefined;
-
-        return (
-          <span
-            key={`${char}-${index}`}
-            className="inline-block align-baseline"
-            style={{ whiteSpace: "pre" }}
-          >
-            {reducedMotion ? (
-              <span style={gradientStyle}>{letter}</span>
-            ) : (
-              <motion.span
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: delay + index * 0.035,
-                  duration: 0.5,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="inline-block"
-                style={gradientStyle}
-              >
-                {letter}
-              </motion.span>
-            )}
-          </span>
-        );
-      })}
-    </span>
-  );
-}
-
 export function HeroSection({ isAuthenticated }: HeroSectionProps) {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const prefersReducedMotion = useReducedMotion();
@@ -131,57 +32,14 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
         };
 
   return (
-    <section className="relative isolate overflow-hidden border-b border-border bg-background pt-24 pb-20 sm:pt-28 md:pt-32 md:pb-28">
-      {/* Ambient background effects */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        {/* Animated emerald glow */}
-        <motion.div
-          className="absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-emerald-500/[0.07] blur-[130px]"
-          animate={
-            reduceMotion
-              ? undefined
-              : {
-                  scale: [1, 1.12, 1],
-                  opacity: [0.5, 0.9, 0.5],
-                }
-          }
-          transition={{
-            duration: 9,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-
-        {/* Secondary ambient glow */}
-        <div className="absolute -right-40 top-40 h-72 w-72 rounded-full bg-teal-500/[0.05] blur-[110px]" />
-
-        {/* Grid */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(128,128,128,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(128,128,128,0.035)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
-      </div>
+    <section className="overflow-hidden border-b border-border bg-background pb-20 pt-24 sm:pt-28 md:pb-24 md:pt-32">
 
       <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        {/* Letter-by-letter headline */}
         <motion.h1
-          initial={reduceMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.35 }}
-          aria-label="Stop overpaying. Buy at the exact drop."
+          {...fadeUp(0)}
           className="font-display mx-auto max-w-5xl text-4xl font-bold leading-[1.12] tracking-[-0.045em] text-balance text-foreground sm:text-6xl lg:text-7xl"
         >
-          <AnimatedLetters
-            text="Stop overpaying."
-            className="block"
-            reducedMotion={reduceMotion}
-            delay={0.05}
-          />
-
-          <AnimatedLetters
-            text="Buy at the exact drop."
-            className="block"
-            reducedMotion={reduceMotion}
-            delay={0.35}
-            gradient
-          />
+          Stop overpaying. <span className="text-emerald-400">Buy at the right price.</span>
         </motion.h1>
 
         {/* Description */}
@@ -210,7 +68,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
               <Button
                 asChild
                 size="lg"
-                className="group h-12 w-3xl rounded-full bg-emerald-500 px-8 text-sm sm:text-base font-semibold text-emerald-950 shadow-[0_4px_30px_rgba(16,185,129,0.18)] transition-all duration-300 hover:bg-emerald-400 hover:shadow-[0_8px_40px_rgba(16,185,129,0.3)] sm:w-auto"
+                className="group h-12 w-full rounded-lg bg-emerald-500 px-8 text-sm font-semibold text-emerald-950 transition-colors hover:bg-emerald-400 sm:w-auto sm:text-base"
               >
                 <Link href="/dashboard">
                   Start Tracking
@@ -221,7 +79,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
               <Button
                 size="lg"
                 onClick={() => setShowAuthModal(true)}
-                className="group h-12 w-3xs rounded-full bg-emerald-500 px-8 text-sm sm:text-base font-semibold text-emerald-950 shadow-[0_4px_30px_rgba(16,185,129,0.18)] transition-all duration-300 hover:bg-emerald-400 hover:shadow-[0_8px_40px_rgba(16,185,129,0.3)] sm:w-auto"
+                className="group h-12 w-full rounded-lg bg-emerald-500 px-8 text-sm font-semibold text-emerald-950 transition-colors hover:bg-emerald-400 sm:w-auto sm:text-base"
               >
                 Start Tracking
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -240,7 +98,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
               asChild
               variant="outline"
               size="lg"
-              className="group h-12 w-max rounded-full border-border bg-secondary/50 px-7 text-sm sm:text-base text-foreground transition-all duration-300 hover:border-emerald-500/30 hover:bg-secondary hover:text-white sm:w-auto"
+              className="group h-12 w-full rounded-lg border-border bg-secondary/50 px-7 text-sm text-foreground transition-colors hover:border-emerald-500/30 hover:bg-secondary sm:w-auto sm:text-base"
             >
               <Link href="#workflow">
                 Explore Features

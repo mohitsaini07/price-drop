@@ -118,7 +118,7 @@ export function OverviewPriceChart({
           </h2>
 
           <p className="mt-1.5 max-w-md text-xs leading-6 text-muted-foreground">
-            Understand how your tracked product's price has changed over time.
+            Understand how your tracked product&apos;s price has changed over time.
           </p>
         </div>
 

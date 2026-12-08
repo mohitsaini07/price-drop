@@ -134,12 +134,16 @@ export async function addProduct(formData: FormData) {
 
     // Insert initial price history record via admin client (price_history has read-only user RLS)
     const adminClient = createAdminClient();
-    await adminClient.from("price_history").insert({
+    const { error: historyError } = await adminClient.from("price_history").insert({
       product_id: product.id,
       price: scraped.currentPrice,
       currency: scraped.currencyCode,
       checked_at: nowIso,
     });
+    if (historyError) {
+      await supabase.from("products").delete().eq("id", product.id).eq("user_id", user.id);
+      throw new Error("We couldn't record the initial price. Please try again.");
+    }
 
     revalidateDashboardRoutes(product.id);
     return {
@@ -225,16 +229,19 @@ export async function updateProductSettings(
 
     if (!user) return { error: "Not authenticated." };
 
-    const { error } = await supabase
+    const { data: updated, error } = await supabase
       .from("products")
       .update({
         ...parsed.data,
         updated_at: new Date().toISOString(),
       })
       .eq("id", productId)
-      .eq("user_id", user.id);
+      .eq("user_id", user.id)
+      .select("id")
+      .maybeSingle();
 
     if (error) throw new Error(error.message);
+    if (!updated) return { error: "Product not found." };
 
     revalidateDashboardRoutes(productId);
     return { success: true, message: "Product settings updated." };
@@ -252,13 +259,16 @@ export async function deleteProduct(productId: string) {
 
     if (!user) return { error: "Not authenticated." };
 
-    const { error } = await supabase
+    const { data: deleted, error } = await supabase
       .from("products")
       .delete()
       .eq("id", productId)
-      .eq("user_id", user.id);
+      .eq("user_id", user.id)
+      .select("id")
+      .maybeSingle();
 
     if (error) throw new Error(error.message);
+    if (!deleted) return { error: "Product not found." };
 
     revalidateDashboardRoutes();
     return { success: true, message: "Product removed from tracking." };

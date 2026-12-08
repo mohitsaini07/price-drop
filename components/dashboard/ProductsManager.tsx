@@ -601,7 +601,7 @@ export function ProductsManager({ products }: ProductsManagerProps) {
             </DialogTitle>
 
             <DialogDescription className="text-sm leading-6">
-              You're about to permanently remove {selectedIds.size}{" "}
+              You&apos;re about to permanently remove {selectedIds.size}{" "}
               {selectedIds.size === 1 ? "product" : "products"} and their
               recorded price history. This action cannot be undone.
             </DialogDescription>

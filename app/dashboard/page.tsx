@@ -408,24 +408,25 @@ export default async function DashboardOverviewPage() {
               {notifications.length > 0 && (
                 <Link
                   href="/dashboard/notifications"
-                  className="mt-auto flex items-center justify-between border-t border-border pt-4 text-xs font-medium text-muted-foreground transition-colors hover:text-emerald-400"
+                  className="flex items-center justify-between border-t border-border px-5 py-3.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary/40 hover:text-foreground"
                 >
-                  Open notification history
+                  View notification history
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               )}
             </aside>
           </section>
 
-          {/* Recent price drops */}
+          {/* Recent drops */}
           {recentDrops.length > 0 && (
             <section className="space-y-4">
               <SectionHeading
-                eyebrow="BUYING OPPORTUNITIES"
+                eyebrow="Buying opportunities"
                 title="Recent price drops"
                 href="/dashboard/products?movement=dropped"
                 linkLabel="View all drops"
               />
+
               <div className="grid gap-4 xl:grid-cols-2">
                 {recentDrops.map((product) => (
                   <ProductCard key={product.id} product={product} />
@@ -434,14 +435,15 @@ export default async function DashboardOverviewPage() {
             </section>
           )}
 
-          {/* Recently updated products */}
+          {/* Recently updated */}
           <section className="space-y-4">
             <SectionHeading
-              eyebrow="WATCHLIST"
-              title="Recently updated products"
+              eyebrow="Your collection"
+              title="Recently updated"
               href="/dashboard/products"
               linkLabel={`All products · ${products.length}`}
             />
+
             <div className="grid gap-4 xl:grid-cols-2">
               {recentlyUpdated.map((product) => (
                 <ProductCard key={product.id} product={product} />
@@ -451,21 +453,24 @@ export default async function DashboardOverviewPage() {
         </>
       )}
 
-      {/* Attention notice */}
+      {/* Tracking errors */}
       {stats.errorCount > 0 && (
-        <div className="flex flex-col gap-3 rounded-xl border border-rose-500/20 bg-rose-500/[0.045] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2.5">
+        <div className="flex flex-col gap-3 rounded-xl border border-rose-500/20 bg-rose-500/[0.04] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
             <CircleAlert className="h-4 w-4 shrink-0 text-rose-400" />
             <p className="text-xs text-muted-foreground">
               <span className="font-semibold text-foreground">
-                {stats.errorCount} {stats.errorCount === 1 ? "product needs" : "products need"} attention.
+                {stats.errorCount}{" "}
+                {stats.errorCount === 1 ? "product needs" : "products need"}{" "}
+                attention.
               </span>{" "}
               Some price checks could not be completed.
             </p>
           </div>
+
           <Link
             href="/dashboard/products"
-            className="inline-flex items-center gap-1 text-xs font-medium text-rose-400 transition-colors hover:text-rose-300"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-400 transition-colors hover:text-rose-300"
           >
             Review products
             <ArrowRight className="h-3.5 w-3.5" />

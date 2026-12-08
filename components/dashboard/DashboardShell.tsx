@@ -1,11 +1,14 @@
+
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import Link from "next/link";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import {
+  ArrowUpRight,
   Bell,
+  ChevronRight,
   LayoutDashboard,
   LineChart,
   LogOut,
@@ -15,9 +18,9 @@ import {
   Tag,
   X,
 } from "lucide-react";
+
 import { signOut } from "@/app/actions";
 import { AddProductDialog } from "@/components/dashboard/AddProductDialog";
-import { Button } from "@/components/ui/button";
 import type { UserProfileSummary } from "@/lib/utils/user";
 
 interface DashboardShellProps {
@@ -43,59 +46,89 @@ export function DashboardShell({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isActive = (href: string) => {
-    if (href === "/dashboard") return pathname === "/dashboard";
+    if (href === "/dashboard") return pathname === href;
     return pathname.startsWith(href);
   };
 
+  const currentPage =
+    NAV_ITEMS.find((item) => isActive(item.href))?.label ?? "Product details";
+
   const navContent = (
-    <div className="flex h-full flex-col justify-between">
-      <div>
-        <div className="flex h-16 items-center justify-between border-b border-border px-5">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/15 text-emerald-400">
-              <Tag className="h-4 w-4" />
-            </div>
-            <span className="text-base font-semibold tracking-tight text-foreground">
+    <div className="flex h-full flex-col">
+      {/* Brand */}
+      <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-sidebar-border px-5">
+        <Link
+          href="/"
+          onClick={() => setMobileOpen(false)}
+          className="group flex items-center gap-3"
+        >
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-sm shadow-emerald-500/20 transition-transform group-hover:scale-[1.04]">
+            <Tag className="h-[17px] w-[17px]" strokeWidth={2.2} />
+          </div>
+          <div>
+            <span className="block text-[15px] font-semibold tracking-[-0.04em] text-foreground">
               PriceDrop
             </span>
-          </Link>
-          <button
-            type="button"
-            onClick={() => setMobileOpen(false)}
-            className="rounded-md p-1 text-muted-foreground hover:text-foreground lg:hidden"
-            aria-label="Close navigation"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
+            <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-[0.13em] text-muted-foreground">
+              Shopping intelligence
+            </span>
+          </div>
+        </Link>
 
-        <nav className="space-y-1 p-3" aria-label="Dashboard">
+        <button
+          type="button"
+          onClick={() => setMobileOpen(false)}
+          className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground lg:hidden"
+          aria-label="Close navigation"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
+      {/* Navigation */}
+      <div className="flex-1 px-3 py-7">
+        <p className="mb-3 px-3 text-[9px] font-semibold uppercase tracking-[0.15em] text-muted-foreground/70">
+          Workspace
+        </p>
+
+        <nav className="space-y-1" aria-label="Dashboard navigation">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
+
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                aria-current={active ? "page" : undefined}
+                className={`group relative flex min-h-10 items-center justify-between rounded-lg px-3 text-[13px] font-medium transition-colors ${
                   active
-                    ? "bg-secondary text-foreground"
-                    : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
+                    ? "bg-emerald-500/[0.09] text-emerald-400"
+                    : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
                 }`}
               >
                 <span className="flex items-center gap-3">
                   <Icon
-                    className={`h-4 w-4 ${
-                      active ? "text-emerald-400" : "text-muted-foreground"
+                    className={`h-[17px] w-[17px] transition-colors ${
+                      active
+                        ? "text-emerald-400"
+                        : "text-muted-foreground group-hover:text-foreground"
                     }`}
+                    strokeWidth={active ? 2 : 1.7}
                   />
                   {item.label}
                 </span>
-                {item.href === "/dashboard/notifications" && unreadCount > 0 && (
-                  <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-400">
-                    {unreadCount}
-                  </span>
+
+                {item.href === "/dashboard/notifications" &&
+                  unreadCount > 0 && (
+                    <span className="flex min-w-5 items-center justify-center rounded-full bg-emerald-500 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-white">
+                      {unreadCount > 99 ? "99+" : unreadCount}
+                    </span>
+                  )}
+
+                {active && (
+                  <span className="absolute bottom-2 left-0 top-2 w-[2px] rounded-full bg-emerald-400" />
                 )}
               </Link>
             );

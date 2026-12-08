@@ -136,38 +136,43 @@ export function DashboardShell({
         </nav>
       </div>
 
-      <div className="border-t border-border p-4">
-        <div className="flex items-center gap-3">
+      {/* Account section */}
+      <div className="border-t border-sidebar-border p-4">
+        <div className="flex items-center gap-3 rounded-xl bg-secondary/40 p-3">
           {userProfile.avatarUrl ? (
             <Image
               src={userProfile.avatarUrl}
               alt={userProfile.displayName}
               width={36}
               height={36}
-              className="h-9 w-9 shrink-0 rounded-full border border-border object-cover"
+              className="h-9 w-9 shrink-0 rounded-full object-cover"
             />
           ) : (
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15 text-xs font-semibold text-emerald-300">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-xs font-semibold text-emerald-400">
               {userProfile.initials}
             </div>
           )}
+
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-foreground">
+            <p className="truncate text-xs font-semibold text-foreground">
               {userProfile.displayName}
             </p>
-            <p className="text-[11px] text-muted-foreground">Personal Workspace</p>
+            <p className="mt-0.5 text-[10px] text-muted-foreground">
+              Personal workspace
+            </p>
           </div>
+
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60" />
         </div>
+
         <form action={signOut} className="mt-3">
-          <Button
+          <button
             type="submit"
-            variant="ghost"
-            size="sm"
-            className="w-full justify-start px-2 text-xs text-muted-foreground hover:text-foreground"
+            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-rose-500/[0.07] hover:text-rose-400"
           >
-            <LogOut className="mr-2 h-3.5 w-3.5" />
+            <LogOut className="h-4 w-4" strokeWidth={1.8} />
             Sign out
-          </Button>
+          </button>
         </form>
       </div>
     </div>
@@ -175,49 +180,64 @@ export function DashboardShell({
 
   return (
     <div className="flex min-h-screen bg-background text-foreground">
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-border bg-sidebar lg:block">
-        <div className="sticky top-0 h-screen">{navContent}</div>
+      {/* Desktop sidebar */}
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[252px] border-r border-sidebar-border bg-sidebar lg:block">
+        {navContent}
       </aside>
 
-      {/* Mobile Drawer */}
+      {/* Mobile navigation */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button
+            type="button"
+            aria-label="Close navigation"
             onClick={() => setMobileOpen(false)}
+            className="absolute inset-0 bg-black/60 backdrop-blur-[2px]"
           />
-          <aside className="relative z-10 w-64 border-r border-border bg-sidebar">
+
+          <aside className="absolute inset-y-0 left-0 w-[min(86vw,290px)] border-r border-sidebar-border bg-sidebar shadow-2xl">
             {navContent}
           </aside>
         </div>
       )}
 
-      {/* Main Content */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+      {/* Main application */}
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:pl-[252px]">
+        {/* Top navigation */}
+        <header className="sticky top-0 z-30 flex h-[64px] shrink-0 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-md p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground lg:hidden"
               aria-label="Open navigation"
+              aria-expanded={mobileOpen}
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground lg:hidden"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-4 w-4" />
             </button>
-            <span className="text-sm font-medium text-muted-foreground">
-              {NAV_ITEMS.find((i) => isActive(i.href))?.label ?? "Product Details"}
-            </span>
+
+            <div className="flex min-w-0 items-center gap-2 text-xs">
+              <span className="hidden text-muted-foreground sm:inline">
+                Workspace
+              </span>
+              <ChevronRight className="hidden h-3 w-3 text-muted-foreground/50 sm:block" />
+              <span className="truncate font-semibold text-foreground">
+                {currentPage}
+              </span>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2">
             <AddProductDialog />
           </div>
         </header>
 
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <div className="mx-auto max-w-6xl">{children}</div>
-        </main>
+        {/* Page content */}
+        <div className="w-full flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-9">
+          <div className="mx-auto w-full max-w-[1440px]">
+            {children}
+          </div>
+        </div>
       </div>
     </div>
   );

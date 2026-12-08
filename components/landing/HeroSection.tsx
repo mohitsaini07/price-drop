@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown, Sparkles, TrendingDown } from "lucide-react";
+import { ArrowRight, ChevronDown, TrendingDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import AuthModal from "@/components/AuthModal";
@@ -150,7 +150,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
         >
           {/* Animated preview glow */}
           <motion.div
-            className="pointer-events-none absolute -inset-12 -z-10 rounded-[40%] bg-emerald-500/[0.08] blur-[100px]"
+            className="pointer-events-none absolute -inset-12 -z-10 rounded-[40%] bg-emerald-500/8 blur-[100px]"
             animate={
               reduceMotion
                 ? undefined
@@ -167,7 +167,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
           />
 
           {/* Top highlight */}
-          <div className="absolute -top-px left-1/2 z-10 h-px w-1/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
+          <div className="absolute -top-px left-1/2 z-10 h-px w-1/3 -translate-x-1/2 bg-linear-to-r from-transparent via-emerald-400/60 to-transparent" />
 
           {/* Dashboard container */}
           <div className="relative overflow-hidden rounded-xl border border-border/80 bg-card/80 p-1.5 shadow-[0_30px_100px_-30px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:rounded-2xl sm:p-2">
@@ -175,7 +175,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
           </div>
 
           {/* Bottom fade */}
-          <div className="pointer-events-none absolute -bottom-12 left-0 right-0 h-32 bg-gradient-to-t from-background via-background/60 to-transparent" />
+          <div className="pointer-events-none absolute -bottom-12 left-0 right-0 h-32 bg-linear-to-t from-background via-background/60 to-transparent" />
         </motion.div>
       </div>
 

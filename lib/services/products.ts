@@ -79,12 +79,15 @@ export async function getProductById(productId: string): Promise<{
     logs: (logsRes.data as PriceCheckLog[]) ?? [],
     notifications: (notifRes.data as NotificationRecord[]) ?? [],
   };
-});
+}
 
-export const getAllUserPriceHistory = cache(async (): Promise<
+export async function getAllUserPriceHistory(): Promise<
   Array<PriceHistoryPoint & { product_name: string; domain: string }>
-> => {
-  const { supabase, user } = await getAuthenticatedContext();
+> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   if (!user) return [];
 
@@ -119,10 +122,13 @@ export const getAllUserPriceHistory = cache(async (): Promise<
       domain: meta?.domain ?? "",
     };
   });
-});
+}
 
-export const getUserNotifications = cache(async (): Promise<NotificationRecord[]> => {
-  const { supabase, user } = await getAuthenticatedContext();
+export async function getUserNotifications(): Promise<NotificationRecord[]> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   if (!user) return [];
 
@@ -135,34 +141,35 @@ export const getUserNotifications = cache(async (): Promise<NotificationRecord[]
 
   if (error || !data) return [];
   return data as NotificationRecord[];
-});
+}
 
-export const getUserNotificationPreferences = cache(
-  async (): Promise<NotificationPreferences | null> => {
-    const { supabase, user } = await getAuthenticatedContext();
+export async function getUserNotificationPreferences(): Promise<NotificationPreferences | null> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-    if (!user) return null;
+  if (!user) return null;
 
-    const { data } = await supabase
-      .from("notification_preferences")
-      .select("*")
-      .eq("user_id", user.id)
-      .maybeSingle<NotificationPreferences>();
+  const { data } = await supabase
+    .from("notification_preferences")
+    .select("*")
+    .eq("user_id", user.id)
+    .maybeSingle<NotificationPreferences>();
 
-    if (data) return data;
+  if (data) return data;
 
-    return {
-      user_id: user.id,
-      email_enabled: true,
-      notify_on_any_drop: true,
-      notify_on_target_price: true,
-      min_drop_percentage: 1,
-      digest_frequency: "instant",
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    };
-  }
-);
+  return {
+    user_id: user.id,
+    email_enabled: true,
+    notify_on_any_drop: true,
+    notify_on_target_price: true,
+    min_drop_percentage: 1,
+    digest_frequency: "instant",
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  };
+}
 
 export function computeDashboardStats(products: Product[]): DashboardStats {
   const totalTracked = products.length;

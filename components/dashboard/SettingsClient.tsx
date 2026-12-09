@@ -194,7 +194,7 @@ export function SettingsClient({
   }
 
   return (
-    <main className="w-full pb-12 px-10">
+    <main className="w-full pb-12 sm:px-10">
       {/* Page heading */}
       <header className="border-b border-border pb-7">
         <div className="mb-3 flex items-center gap-2">

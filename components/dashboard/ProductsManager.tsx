@@ -131,7 +131,7 @@ export function ProductsManager({ products }: ProductsManagerProps) {
   };
 
   return (
-    <div className="space-y-8 px-10">
+    <div className="space-y-8 sm:px-10">
       {/* ==========================================
         01 — PAGE HEADER
     ========================================== */}

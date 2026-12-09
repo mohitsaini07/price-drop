@@ -114,13 +114,14 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3 }}
           aria-label="Stop overpaying. Buy at the right price."
-          className="font-display mx-auto max-w-5xl text-4xl font-bold leading-[1.12] tracking-[-0.045em] text-balance text-foreground sm:text-6xl lg:text-7xl"
+          className="font-display mx-auto sm:max-w-5xl text-4xl font-bold leading-[1.12] tracking-[-0.045em] text-balance text-foreground sm:text-6xl lg:text-7xl"
         >
           <AnimatedLetters
             text="Stop overpaying."
             reducedMotion={reduceMotion}
             delay={0.05}
           />{" "}
+          <br />
           <AnimatedLetters
             text="Buy at the right price."
             className="text-emerald-400"
@@ -135,7 +136,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3, delay: 0.45 }}
           aria-label="Paste any supported product URL. PriceDrop extracts live pricing, records verified historical ticks, and notifies you the moment your target price hits."
-          className="mx-auto mt-5 sm:mt-7 sm:max-w-2xl text-pretty text-sm leading-6 sm:leading-8 text-muted-foreground sm:text-base"
+          className="mx-auto mt-5 px-6 sm:mt-7 sm:max-w-2xl text-pretty text-xs sm:leading-8 text-muted-foreground sm:text-base"
         >
           <AnimatedLetters
             text="Paste any supported product URL. PriceDrop extracts live pricing, records verified historical ticks, and notifies you the moment your target price hits."
@@ -167,7 +168,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
               <Button
                 asChild
                 size="lg"
-                className="group relative h-12 w-full cursor-pointer overflow-hidden rounded-full bg-emerald-500 px-8 text-xs font-semibold text-emerald-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_30px_-6px_rgba(16,185,129,0.45)] transition-all duration-300 hover:bg-emerald-400 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_12px_36px_-6px_rgba(16,185,129,0.6)] sm:w-auto sm:text-sm"
+                className="group relative h-12 w-max cursor-pointer overflow-hidden rounded-full bg-emerald-500 px-8 text-xs font-semibold text-emerald-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_30px_-6px_rgba(16,185,129,0.45)] transition-all duration-300 hover:bg-emerald-400 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_12px_36px_-6px_rgba(16,185,129,0.6)] sm:w-auto sm:text-sm"
               >
                 <Link href="/dashboard">
                   <span
@@ -184,7 +185,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
               <Button
                 size="lg"
                 onClick={() => setShowAuthModal(true)}
-                className="group relative h-12 w-full cursor-pointer overflow-hidden rounded-full bg-emerald-500 px-8 text-xs font-semibold text-emerald-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_30px_-6px_rgba(16,185,129,0.45)] transition-all duration-300 hover:bg-emerald-400 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_12px_36px_-6px_rgba(16,185,129,0.6)] sm:w-auto sm:text-sm"
+                className="group relative h-12 w-max cursor-pointer overflow-hidden rounded-full bg-emerald-500 px-8 text-xs font-semibold text-emerald-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_30px_-6px_rgba(16,185,129,0.45)] transition-all duration-300 hover:bg-emerald-400 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_12px_36px_-6px_rgba(16,185,129,0.6)] sm:w-auto sm:text-sm"
               >
                 <span
                   aria-hidden="true"
@@ -215,7 +216,7 @@ export function HeroSection({ isAuthenticated }: HeroSectionProps) {
             <Button
               asChild
               size="lg"
-              className="group h-12 w-full px-20 cursor-pointer rounded-full bg-secondary/50 text-xs text-foreground transition-all duration-300 hover:border-emerald-400/40 hover:bg-secondary/80 hover:shadow-[0_0_24px_-6px_rgba(16,185,129,0.25)] sm:w-auto sm:text-sm"
+              className="group h-12 w-max cursor-pointer rounded-full bg-secondary/50 text-xs text-foreground transition-all duration-300 hover:border-emerald-400/40 hover:bg-secondary/80 hover:shadow-[0_0_24px_-6px_rgba(16,185,129,0.25)] sm:w-auto sm:text-sm"
             >
               <Link href="#workflow">
                 Explore Features

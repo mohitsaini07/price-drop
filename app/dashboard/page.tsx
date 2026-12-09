@@ -145,7 +145,7 @@ export default async function DashboardOverviewPage() {
     .slice(0, 4);
 
   return (
-    <main className="space-y-9 pb-10 px-10">
+    <main className="space-y-9 pb-10 sm:px-10">
       {/* Page introduction */}
       <header className="flex flex-col justify-between gap-5 border-b border-border pb-7 sm:flex-row sm:items-end">
         <div>

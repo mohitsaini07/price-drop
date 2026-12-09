@@ -36,7 +36,7 @@ export function NotificationsClient({
   };
 
   return (
-    <div className="space-y-6 px-10">
+    <div className="space-y-6 sm:px-10">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">

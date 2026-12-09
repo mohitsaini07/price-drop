@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ChevronDown, TrendingDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -13,10 +13,85 @@ interface HeroSectionProps {
   isAuthenticated: boolean;
 }
 
+function AnimatedLetters({
+  text,
+  className,
+  reducedMotion,
+  delay = 0,
+  stagger = 0.035,
+  yOffset = 22,
+  duration = 0.45,
+}: {
+  text: string;
+  className?: string;
+  reducedMotion: boolean;
+  delay?: number;
+  stagger?: number;
+  yOffset?: number;
+  duration?: number;
+}) {
+  const words = text.split(" ");
+  const wordEntries = words.map((word, wordIndex) => {
+    const wordStart = words
+      .slice(0, wordIndex)
+      .reduce((acc, w) => acc + w.length + 1, 0);
+    return { word, wordStart };
+  });
+
+  return (
+    <span className={className} aria-hidden="true">
+      {wordEntries.map(({ word, wordStart }, wordIndex) => (
+        <span
+          key={`${word}-${wordIndex}`}
+          className="inline-block whitespace-nowrap"
+        >
+          {Array.from(word).map((char, index) => (
+            <span
+              key={`${char}-${index}`}
+              className="inline-block align-baseline"
+            >
+              {reducedMotion ? (
+                <span>{char}</span>
+              ) : (
+                <motion.span
+                  initial={{ opacity: 0, y: yOffset }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    delay: delay + (wordStart + index) * stagger,
+                    duration,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="inline-block"
+                >
+                  {char}
+                </motion.span>
+              )}
+            </span>
+          ))}
+          {wordIndex < wordEntries.length - 1 && <span>{"\u00A0"}</span>}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function HeroSection({ isAuthenticated }: HeroSectionProps) {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const reduceMotion = !!prefersReducedMotion;
+  const previewRef = useRef<HTMLDivElement | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: previewRef,
+    offset: ["start end", "end start"],
+  });
+
+  const previewScrollY = useTransform(scrollYProgress, [0, 0.5, 1], [18, 0, -18]);
+  const previewScrollScale = useTransform(
+    scrollYProgress,
+    [0, 0.35, 1],
+    [0.985, 1, 0.99]
+  );
 
   const fadeUp = (delay: number) =>
     reduceMotion

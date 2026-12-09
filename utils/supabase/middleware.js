@@ -6,15 +6,6 @@ export async function updateSession(request) {
     request,
   })
 
-  // Skip Supabase Auth network round-trip when there is no session cookie
-  const hasSupabaseCookie = request.cookies
-    .getAll()
-    .some((cookie) => cookie.name.startsWith('sb-'))
-
-  if (!hasSupabaseCookie) {
-    return supabaseResponse
-  }
-
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,

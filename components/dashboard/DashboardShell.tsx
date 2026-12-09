@@ -66,10 +66,10 @@ export function DashboardShell({
             <Tag className="h-[17px] w-[17px]" strokeWidth={2.2} />
           </div>
           <div>
-            <span className="block text-[15px] font-semibold tracking-[-0.04em] text-foreground">
+            <span className="font-display block text-[15px] font-semibold tracking-[-0.03em] text-foreground">
               PriceDrop
             </span>
-            <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-[0.13em] text-muted-foreground">
+            <span className="mt-0.5 block font-mono text-[9px] font-medium uppercase tracking-[0.13em] text-muted-foreground">
               Shopping intelligence
             </span>
           </div>
@@ -138,7 +138,11 @@ export function DashboardShell({
 
       {/* Account section */}
       <div className="border-t border-sidebar-border p-4">
-        <div className="flex items-center gap-3 rounded-xl bg-secondary/40 p-3">
+        <Link
+          href="/dashboard/settings"
+          onClick={() => setMobileOpen(false)}
+          className="group flex items-center gap-3 rounded-xl border border-transparent bg-secondary/40 p-3 transition-colors hover:border-border hover:bg-secondary/70"
+        >
           {userProfile.avatarUrl ? (
             <Image
               src={userProfile.avatarUrl}
@@ -157,18 +161,18 @@ export function DashboardShell({
             <p className="truncate text-xs font-semibold text-foreground">
               {userProfile.displayName}
             </p>
-            <p className="mt-0.5 text-[10px] text-muted-foreground">
-              Personal workspace
+            <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
+              {userProfile.email || "Personal workspace"}
             </p>
           </div>
 
-          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60" />
-        </div>
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-400" />
+        </Link>
 
         <form action={signOut} className="mt-3">
           <button
             type="submit"
-            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-rose-500/[0.07] hover:text-rose-400"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-rose-500/[0.07] hover:text-rose-400"
           >
             <LogOut className="h-4 w-4" strokeWidth={1.8} />
             Sign out

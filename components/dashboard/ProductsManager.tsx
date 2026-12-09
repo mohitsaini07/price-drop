@@ -131,14 +131,12 @@ export function ProductsManager({ products }: ProductsManagerProps) {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 px-10">
       {/* ==========================================
         01 — PAGE HEADER
     ========================================== */}
 
-      <header className="relative overflow-hidden border-b border-border pb-7">
-        <div className="pointer-events-none absolute -right-20 -top-28 h-64 w-64 rounded-full bg-emerald-500/[0.045] blur-[90px]" />
-
+      <header className="relative border-b border-border pb-7">
         <div className="relative flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <div className="mb-4 flex items-center gap-2">
@@ -159,12 +157,10 @@ export function ProductsManager({ products }: ProductsManagerProps) {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <div className="hidden items-center gap-2 pr-3 text-[10px] text-muted-foreground sm:flex">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 font-mono text-[11px] text-muted-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              {products.length} products tracked
+              {products.length} {products.length === 1 ? "product" : "products"} tracked
             </div>
-
-            <AddProductDialog />
           </div>
         </div>
 

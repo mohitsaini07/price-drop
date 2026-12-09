@@ -232,7 +232,7 @@ export function SettingsClient({
                   className="h-12 w-12 shrink-0 rounded-full border border-border object-cover"
                 />
               ) : (
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-semibold text-foreground">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-500/10 text-sm font-semibold text-emerald-400">
                   {userProfile.initials}
                 </div>
               )}
@@ -241,14 +241,14 @@ export function SettingsClient({
                 <p className="truncate text-sm font-semibold text-foreground">
                   {userProfile.displayName}
                 </p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  Signed in with Google
+                <p className="mt-0.5 truncate font-mono text-xs text-muted-foreground">
+                  {userProfile.email || "Signed in with Google"}
                 </p>
               </div>
 
-              <span className="hidden items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-[10px] font-medium text-muted-foreground sm:inline-flex">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-300">
                 <Check className="h-3 w-3 text-emerald-400" />
-                Connected
+                Google Connected
               </span>
             </div>
           </div>
@@ -261,10 +261,9 @@ export function SettingsClient({
             description="Choose which updates you want to receive."
           />
 
-          <div className="overflow-hidden rounded-xl border border-border bg-card">
-
+          <div className="overflow-hidden rounded-2xl border border-border bg-card">
             {/* Master email setting */}
-            <div className="flex items-center justify-between gap-5 border-b border-border px-4 py-6 sm:px-6">
+            <div className="flex items-center justify-between gap-5 border-b border-border px-5 py-5 sm:px-6">
               <div className="min-w-0">
                 <p className="text-[13px] font-semibold text-foreground">
                   Email notifications
@@ -283,19 +282,23 @@ export function SettingsClient({
             </div>
 
             {/* Notification types */}
-            <div className="border-b border-border px-5 pb-1 py-4 sm:px-6">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+            <div className="border-b border-border bg-secondary/20 px-5 py-3 sm:px-6">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 Alert types
               </p>
             </div>
 
-            <div className="divide-y divide-border">
+            <div
+              className={`divide-y divide-border transition-opacity duration-200 ${
+                values.emailEnabled ? "" : "opacity-50"
+              }`}
+            >
               <PreferenceRow
                 title="Price drops"
                 description="Get notified when a tracked product drops by your configured minimum percentage."
                 checked={values.notifyAnyDrop}
                 onChange={(value) => updateValue("notifyAnyDrop", value)}
-                disabled={saving}
+                disabled={saving || !values.emailEnabled}
               />
 
               <PreferenceRow
@@ -303,7 +306,7 @@ export function SettingsClient({
                 description="Get notified when a product reaches or falls below your target price."
                 checked={values.notifyTarget}
                 onChange={(value) => updateValue("notifyTarget", value)}
-                disabled={saving}
+                disabled={saving || !values.emailEnabled}
               />
             </div>
           </div>
@@ -316,7 +319,7 @@ export function SettingsClient({
             description="Configure your alert threshold and email frequency."
           />
 
-          <div className="rounded-xl border border-border bg-card">
+          <div className="rounded-2xl border border-border bg-card">
             <div className="grid gap-6 p-5 sm:grid-cols-2 sm:gap-8 sm:p-6">
 
               <div className="min-w-0 space-y-2">
@@ -413,23 +416,37 @@ export function SettingsClient({
             )}
           </div>
 
-          <Button
-            type="submit"
-            disabled={saving || !hasChanges}
-            className="h-10 rounded-lg bg-emerald-500 px-5 text-sm font-semibold text-emerald-950 shadow-none transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {saving ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Saving...
-              </>
-            ) : (
-              <>
-                <Save className="mr-2 h-4 w-4" />
-                Save changes
-              </>
+          <div className="flex items-center gap-2.5">
+            {hasChanges && (
+              <Button
+                type="button"
+                variant="ghost"
+                disabled={saving}
+                onClick={() => setValues({ ...savedValues })}
+                className="h-10 cursor-pointer rounded-xl px-4 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+              >
+                Discard
+              </Button>
             )}
-          </Button>
+
+            <Button
+              type="submit"
+              disabled={saving || !hasChanges}
+              className="h-10 cursor-pointer rounded-xl bg-emerald-500 px-5 text-sm font-semibold text-emerald-950 shadow-none transition-colors hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {saving ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                <>
+                  <Save className="mr-2 h-4 w-4" />
+                  Save changes
+                </>
+              )}
+            </Button>
+          </div>
         </footer>
 
       </form>

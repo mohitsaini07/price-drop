@@ -8,13 +8,12 @@ export async function proxy(request) {
 export const config = {
   matcher: [
     /*
-     * Match all request paths except for:
+     * Match all request paths except for the ones starting with:
      * - _next/static (static files)
      * - _next/image (image optimization files)
-     * - favicon.ico, robots.txt, sitemap.xml
-     * - api/health and api/cron (do not use Supabase session cookies)
-     * - static media assets
+     * - favicon.ico (favicon file)
+     * Feel free to modify this pattern to include more paths.
      */
-    '/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|api/health|api/cron/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff2|ico)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }

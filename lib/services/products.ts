@@ -1,4 +1,3 @@
-import { cache } from "react";
 import { createClient } from "@/utils/supabase/server";
 import type {
   DashboardStats,
@@ -9,17 +8,11 @@ import type {
   Product,
 } from "@/lib/types";
 
-export const getAuthenticatedContext = cache(async () => {
+export async function getUserProducts(): Promise<Product[]> {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
-  return { supabase, user };
-});
-
-export const getUserProducts = cache(async (): Promise<Product[]> => {
-  const { supabase, user } = await getAuthenticatedContext();
 
   if (!user) return [];
 
@@ -31,15 +24,18 @@ export const getUserProducts = cache(async (): Promise<Product[]> => {
 
   if (error || !data) return [];
   return data as Product[];
-});
+}
 
-export const getProductById = cache(async (productId: string): Promise<{
+export async function getProductById(productId: string): Promise<{
   product: Product | null;
   history: PriceHistoryPoint[];
   logs: PriceCheckLog[];
   notifications: NotificationRecord[];
-}> => {
-  const { supabase, user } = await getAuthenticatedContext();
+}> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   if (!user) {
     return { product: null, history: [], logs: [], notifications: [] };

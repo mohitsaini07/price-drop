@@ -83,7 +83,7 @@ function CustomTooltip({
   const isUp = point.change !== null && point.change > 0;
 
   return (
-    <div className="min-w-[210px] overflow-hidden border border-white/10 bg-[#101713]/95 shadow-[0_16px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+    <div className="min-w-52.5 overflow-hidden border border-white/10 bg-[#101713]/95 shadow-[0_16px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl">
       {/* Tooltip header */}
       <div className="flex items-center justify-between border-b border-white/[0.07] px-3.5 py-2.5">
         <div className="flex items-center gap-2">

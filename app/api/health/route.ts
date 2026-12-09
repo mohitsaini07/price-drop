@@ -9,25 +9,15 @@ export async function GET() {
     if (error) {
       return NextResponse.json(
         { ok: false, error: "Database connectivity check failed." },
-        {
-          status: 503,
-          headers: { "Cache-Control": "no-store" },
-        }
+        { status: 503 }
       );
     }
 
-    return NextResponse.json(
-      {
-        ok: true,
-        service: "pricedrop",
-        timestamp: new Date().toISOString(),
-      },
-      {
-        headers: {
-          "Cache-Control": "public, s-maxage=30, stale-while-revalidate=60",
-        },
-      }
-    );
+    return NextResponse.json({
+      ok: true,
+      service: "pricedrop",
+      timestamp: new Date().toISOString(),
+    });
   } catch (err) {
     return NextResponse.json(
       {

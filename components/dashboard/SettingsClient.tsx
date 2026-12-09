@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -48,19 +47,17 @@ function SettingSwitch({
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className="group relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-border bg-secondary transition-colors duration-200 hover:border-emerald-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/30 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50"
+      className={`group relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/30 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 ${
+        checked
+          ? "border-emerald-500/40 bg-emerald-500/20"
+          : "border-border bg-secondary hover:border-white/20"
+      }`}
     >
       <span
         className={`absolute left-[3px] h-4 w-4 rounded-full shadow-sm transition-all duration-200 ${
           checked
-            ? "translate-x-[18px] bg-emerald-500"
-            : "translate-x-0 border border-border bg-background"
-        }`}
-      />
-
-      <span
-        className={`absolute inset-0 rounded-full transition-colors duration-200 ${
-          checked ? "bg-emerald-500/10" : "bg-transparent"
+            ? "translate-x-[19px] bg-emerald-400"
+            : "translate-x-0 bg-zinc-400"
         }`}
       />
     </button>
@@ -197,16 +194,18 @@ export function SettingsClient({
   }
 
   return (
-    <main className="mx-auto w-full pb-12">
-
+    <main className="w-full pb-12 px-10">
       {/* Page heading */}
       <header className="border-b border-border pb-7">
-        <p className="mb-2 text-[11px] font-medium text-muted-foreground">
-          Workspace settings
-        </p>
+        <div className="mb-3 flex items-center gap-2">
+          <span className="h-px w-6 bg-emerald-400" />
+          <span className="font-mono text-[9px] font-medium tracking-[0.2em] text-emerald-400">
+            YOUR WORKSPACE / SETTINGS
+          </span>
+        </div>
 
-        <h1 className="text-2xl font-semibold tracking-[-0.04em] text-foreground sm:text-3xl">
-          Settings
+        <h1 className="font-display text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">
+          Settings<span className="text-emerald-400">.</span>
         </h1>
 
         <p className="mt-2 text-sm text-muted-foreground">
@@ -215,7 +214,6 @@ export function SettingsClient({
       </header>
 
       <form onSubmit={handleSave} className="mt-8 space-y-8">
-
         {/* Account */}
         <section>
           <SectionHeader
@@ -223,8 +221,8 @@ export function SettingsClient({
             description="Your personal account information."
           />
 
-          <div className="rounded-xl border border-border bg-card">
-            <div className="flex items-center gap-4 p-5 sm:p-6">
+          <div className="rounded-2xl border border-border bg-card">
+            <div className="flex flex-wrap items-center gap-4 p-5 sm:p-6">
               {userProfile.avatarUrl ? (
                 <Image
                   src={userProfile.avatarUrl}

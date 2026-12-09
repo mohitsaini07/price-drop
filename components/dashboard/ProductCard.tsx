@@ -179,8 +179,16 @@ export function ProductCard({
 
           <div className="flex shrink-0 items-center gap-2">
             <span
-              title={product.alerts_enabled ? "Price alerts enabled" : "Price alerts disabled"}
-              aria-label={product.alerts_enabled ? "Price alerts enabled" : "Price alerts disabled"}
+              title={
+                product.alerts_enabled
+                  ? "Price alerts enabled"
+                  : "Price alerts disabled"
+              }
+              aria-label={
+                product.alerts_enabled
+                  ? "Price alerts enabled"
+                  : "Price alerts disabled"
+              }
               className={`flex h-7 w-7 items-center justify-center rounded-lg border ${
                 product.alerts_enabled
                   ? "border-emerald-500/15 bg-emerald-500/[0.06] text-emerald-400"
@@ -249,8 +257,8 @@ export function ProductCard({
 
             {delta.direction === "up" && (
               <span className="mt-2 inline-flex items-center gap-1 rounded-md border border-rose-500/15 bg-rose-500/[0.07] px-2 py-1 font-mono text-[9px] font-medium text-rose-400 tabular-nums">
-                <TrendingUp className="h-3 w-3" />
-                +{delta.percentChange}% since previous check
+                <TrendingUp className="h-3 w-3" />+{delta.percentChange}% since
+                previous check
               </span>
             )}
           </div>
@@ -341,7 +349,12 @@ export function ProductCard({
             className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground"
             title="Open retailer page"
           >
-            <a href={product.url} target="_blank" rel="noopener noreferrer" aria-label="Open retailer page">
+            <a
+              href={product.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open retailer page"
+            >
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </Button>

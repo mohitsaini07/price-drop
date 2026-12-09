@@ -44,11 +44,11 @@ export function ProductDetailClient({
   notifications,
 }: ProductDetailClientProps) {
   const [targetInput, setTargetInput] = useState(
-    product.target_price !== null ? String(product.target_price) : ""
+    product.target_price !== null ? String(product.target_price) : "",
   );
   const [alertsEnabled, setAlertsEnabled] = useState(product.alerts_enabled);
   const [trackingPaused, setTrackingPaused] = useState(
-    product.tracking_status === "paused"
+    product.tracking_status === "paused",
   );
   const [saving, setSaving] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -61,7 +61,9 @@ export function ProductDetailClient({
   const lowestPrice =
     product.lowest_price !== null ? Number(product.lowest_price) : currentPrice;
   const highestPrice =
-    product.highest_price !== null ? Number(product.highest_price) : currentPrice;
+    product.highest_price !== null
+      ? Number(product.highest_price)
+      : currentPrice;
 
   const delta = computePriceDelta(currentPrice, previousPrice);
   const effectiveOriginalPrice = originalPrice ?? currentPrice;
@@ -188,7 +190,8 @@ export function ProductDetailClient({
               {delta.direction === "down" ? (
                 <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-xs font-medium text-emerald-400">
                   <TrendingDown className="h-3.5 w-3.5" />
-                  {delta.percentChange}% ({formatPrice(delta.diff, product.currency)})
+                  {delta.percentChange}% (
+                  {formatPrice(delta.diff, product.currency)})
                 </span>
               ) : originalDelta.direction === "down" ? (
                 <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-xs font-medium text-emerald-400">
@@ -287,7 +290,8 @@ export function ProductDetailClient({
                 Alert &amp; Tracking Controls
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                Configure target thresholds and monitoring behavior for this item.
+                Configure target thresholds and monitoring behavior for this
+                item.
               </p>
             </div>
 
@@ -433,7 +437,8 @@ export function ProductDetailClient({
                         {formatPrice(Number(notif.new_price), notif.currency)}
                       </p>
                       <p className="text-[11px] text-muted-foreground">
-                        From {formatPrice(Number(notif.old_price), notif.currency)} ·{" "}
+                        From{" "}
+                        {formatPrice(Number(notif.old_price), notif.currency)} ·{" "}
                         Status: {notif.delivery_status}
                       </p>
                     </div>

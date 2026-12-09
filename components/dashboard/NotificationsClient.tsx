@@ -36,7 +36,7 @@ export function NotificationsClient({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 px-10">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
@@ -89,7 +89,8 @@ export function NotificationsClient({
               : "No notifications yet"}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            You&apos;ll see alerts here whenever a tracked product drops in price.
+            You&apos;ll see alerts here whenever a tracked product drops in
+            price.
           </p>
         </div>
       ) : (
@@ -105,10 +106,7 @@ export function NotificationsClient({
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge
-                    variant="secondary"
-                    className="text-[11px] capitalize"
-                  >
+                  <Badge variant="secondary" className="text-[11px] capitalize">
                     {notif.type.replace("_", " ")}
                   </Badge>
                   <Badge

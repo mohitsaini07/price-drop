@@ -206,9 +206,9 @@ export function DashboardShell({
       )}
 
       {/* Main application */}
-      <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:pl-[252px]">
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:pl-63">
         {/* Top navigation */}
-        <header className="sticky top-0 z-30 flex h-[64px] shrink-0 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-18 shrink-0 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -231,7 +231,23 @@ export function DashboardShell({
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2.5">
+            <Link
+              href="/dashboard/notifications"
+              aria-label={
+                unreadCount > 0
+                  ? `${unreadCount} unread notifications`
+                  : "Notifications"
+              }
+              className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-emerald-500/30 hover:text-foreground"
+            >
+              <Bell className="h-4 w-4" />
+              {unreadCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-500 px-1 font-mono text-[9px] font-bold text-emerald-950">
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </span>
+              )}
+            </Link>
             <AddProductDialog />
           </div>
         </header>

@@ -666,9 +666,9 @@ export function ScrollStorytelling() {
       >
         {/* Ambient lighting */}
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute -left-60 top-20 h-[360px] w-[360px] transform-gpu rounded-full bg-emerald-500/[0.045] blur-[72px] sm:h-[500px] sm:w-[500px] sm:blur-[130px]" />
+          <div className="absolute -left-60 top-20 h-[500px] w-[500px] rounded-full bg-emerald-500/[0.045] blur-[130px]" />
 
-          <div className="absolute -right-60 bottom-20 h-[360px] w-[360px] transform-gpu rounded-full bg-teal-500/[0.035] blur-[72px] sm:h-[500px] sm:w-[500px] sm:blur-[130px]" />
+          <div className="absolute -right-60 bottom-20 h-[500px] w-[500px] rounded-full bg-teal-500/[0.035] blur-[130px]" />
 
           <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(128,128,128,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(128,128,128,0.025)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
         </div>

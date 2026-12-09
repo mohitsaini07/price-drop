@@ -1,8 +1,10 @@
+
 "use client";
 
 import { useState } from "react";
-import { Loader2 } from "lucide-react";
+import { Loader2, ShieldCheck, Tag } from "lucide-react";
 import { toast } from "sonner";
+
 import {
   Dialog,
   DialogContent,
@@ -19,6 +21,33 @@ interface AuthModalProps {
   nextPath?: string;
 }
 
+function GoogleIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 48 48"
+      className="h-[18px] w-[18px] shrink-0"
+    >
+      <path
+        fill="#EA4335"
+        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.42 13.72 17.74 9.5 24 9.5Z"
+      />
+      <path
+        fill="#4285F4"
+        d="M46.98 24.55c0-1.57-.14-3.09-.4-4.55H24v9.02h12.91c-.58 2.96-2.26 5.46-4.78 7.15l7.35 5.7c4.29-3.96 7.5-10.06 7.5-17.32Z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a23.98 23.98 0 0 0 0 21.56l7.98-6.19Z"
+      />
+      <path
+        fill="#34A853"
+        d="M24 48c6.48 0 11.93-2.13 15.9-5.78l-7.77-6.05c-2.16 1.45-4.92 2.33-8.13 2.33-6.26 0-11.58-4.22-13.46-9.94l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"
+      />
+    </svg>
+  );
+}
+
 export default function AuthModal({
   isOpen,
   onClose,
@@ -27,71 +56,116 @@ export default function AuthModal({
   const [loading, setLoading] = useState(false);
 
   const handleGoogleLogin = async () => {
+    if (loading) return;
+
     setLoading(true);
-    const supabase = createClient();
-    const { origin } = window.location;
-    const callbackUrl = `${origin}/auth/callback`;
 
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: callbackUrl,
-      },
-    });
+    try {
+      const supabase = createClient();
 
-    if (error) {
-      toast.error(error.message);
+      // Only allow redirects to the current application origin.
+      const destination = new URL(nextPath, window.location.origin);
+
+      const safeNextPath =
+        destination.origin === window.location.origin
+          ? `${destination.pathname}${destination.search}${destination.hash}`
+          : "/dashboard";
+
+      const callbackUrl = new URL(
+        "/auth/callback",
+        window.location.origin
+      );
+
+      callbackUrl.searchParams.set("next", safeNextPath);
+
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: callbackUrl.toString(),
+        },
+      });
+
+      if (error) {
+        toast.error(error.message || "Unable to start Google sign-in.");
+        setLoading(false);
+      }
+    } catch {
+      toast.error("Something went wrong. Please try again.");
       setLoading(false);
     }
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="border-border bg-card sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>Sign in to PriceDrop</DialogTitle>
-          <DialogDescription>
-            Track product prices, inspect verified history, and receive instant
-            target-price alerts.
-          </DialogDescription>
-        </DialogHeader>
-        <div className="flex flex-col gap-4 py-4">
-          <Button
-            onClick={handleGoogleLogin}
-            disabled={loading}
-            variant="outline"
-            className="w-full gap-2.5 cursor-pointer hover:opacity-70 duration-100 ease-in-out"
-          >
-            {loading ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <svg
-                className="h-4 w-4"
-                viewBox="-3 0 262 262"
-                xmlns="http://www.w3.org/2000/svg"
-                preserveAspectRatio="xMidYMid"
-              >
-                <path
-                  d="M255.878 133.451c0-10.734-.871-18.567-2.756-26.69H130.55v48.448h71.947c-1.45 12.04-9.283 30.172-26.69 42.356l-.244 1.622 38.755 30.023 2.685.268c24.659-22.774 38.875-56.282 38.875-96.027"
-                  fill="#4285F4"
-                />
-                <path
-                  d="M130.55 261.1c35.248 0 64.839-11.605 86.453-31.622l-41.196-31.913c-11.024 7.688-25.82 13.055-45.257 13.055-34.523 0-63.824-22.773-74.269-54.25l-1.531.13-40.298 31.187-.527 1.465C35.393 231.798 79.49 261.1 130.55 261.1"
-                  fill="#34A853"
-                />
-                <path
-                  d="M56.281 156.37c-2.756-8.123-4.351-16.827-4.351-25.82 0-8.994 1.595-17.697 4.206-25.82l-.073-1.73L15.26 71.312l-1.335.635C5.077 89.644 0 109.517 0 130.55s5.077 40.905 13.925 58.602l42.356-32.782"
-                  fill="#FBBC05"
-                />
-                <path
-                  d="M130.55 50.479c24.514 0 41.05 10.589 50.479 19.438l36.844-35.974C195.245 12.91 165.798 0 130.55 0 79.49 0 35.393 29.301 13.925 71.947l42.211 32.783c10.59-31.477 39.891-54.251 74.414-54.251"
-                  fill="#EB4335"
-                />
-              </svg>
-            )}
-            {loading ? "Redirecting to Google..." : "Continue with Google"}
-          </Button>
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <DialogContent className="w-[calc(100%-32px)] max-w-[410px] overflow-hidden rounded-2xl border border-border bg-card p-0 shadow-2xl">
+
+        {/* Main content */}
+        <div className="px-6 pb-6 pt-8 sm:px-8 sm:pt-9">
+
+          {/* Brand */}
+          <div className="mb-8 flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-white">
+              <Tag className="h-[17px] w-[17px]" strokeWidth={2.2} />
+            </div>
+
+            <span className="text-[16px] font-semibold tracking-[-0.045em] text-foreground">
+              PriceDrop
+            </span>
+          </div>
+
+          {/* Heading */}
+          <DialogHeader className="space-y-2 text-left">
+            <DialogTitle className="text-[25px] font-semibold tracking-[-0.05em] text-foreground">
+              Welcome to PriceDrop.
+            </DialogTitle>
+
+            <DialogDescription className="max-w-[310px] text-[13px] leading-6 text-muted-foreground">
+              Track prices, understand market trends, and know when it's the
+              right time to buy.
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Sign in */}
+          <div className="mt-8">
+            <Button
+              type="button"
+              onClick={handleGoogleLogin}
+              disabled={loading}
+              variant="outline"
+              className="h-12 w-full gap-3 rounded-xl border-border bg-background text-[13px] font-semibold text-foreground shadow-none transition-all hover:border-emerald-500/30 hover:bg-secondary active:scale-[0.99] disabled:opacity-70"
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="h-[18px] w-[18px] animate-spin text-emerald-400" />
+                  Redirecting to Google...
+                </>
+              ) : (
+                <>
+                  <GoogleIcon />
+                  Continue with Google
+                </>
+              )}
+            </Button>
+
+            <p className="mt-4 text-center text-[11px] leading-5 text-muted-foreground">
+              One account. Your entire shopping watchlist.
+            </p>
+          </div>
         </div>
+
+        {/* Footer */}
+        <div className="flex items-center justify-center gap-2 border-t border-border bg-secondary/20 px-5 py-4">
+          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+          <p className="text-[10px] text-muted-foreground">
+            Secure authentication powered by Google and Supabase.
+          </p>
+        </div>
+
       </DialogContent>
     </Dialog>
   );

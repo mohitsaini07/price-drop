@@ -170,12 +170,12 @@ export function Navbar({ userProfile }: NavbarProps) {
                 aria-label="PriceDrop home"
                 className="group flex w-fit items-center gap-2.5"
               >
-                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] text-emerald-400 transition-all duration-300 group-hover:border-emerald-400/40 group-hover:bg-emerald-400/[0.13]">
+                <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] text-emerald-400 transition-all duration-300 group-hover:border-emerald-400/40 group-hover:bg-emerald-400/[0.13]">
                   <Tag className="h-[17px] w-[17px] transition-transform duration-300 group-hover:-rotate-12" />
                 </div>
 
                 <div className="flex flex-col justify-center">
-                  <span className="font-sans text-[17px] font-bold tracking-[-0.055em] text-foreground">
+                  <span className="font-display text-[17px] font-bold tracking-[-0.055em] text-foreground">
                     PriceDrop
                   </span>
 
@@ -273,7 +273,7 @@ export function Navbar({ userProfile }: NavbarProps) {
                       className={`group flex items-center gap-2.5 rounded-lg border px-2 py-1.5 transition-all duration-200 sm:px-3 ${
                         profileMenuOpen
                           ? "border-emerald-400/30 bg-emerald-400/[0.06]"
-                          : "border-transparent hover:border-border hover:bg-secondary/60"
+                          : "hover:bg-secondary/60"
                       }`}
                     >
                       {userProfile.avatarUrl ? (
@@ -400,7 +400,7 @@ export function Navbar({ userProfile }: NavbarProps) {
                     <button
                       type="button"
                       onClick={() => setShowAuthModal(true)}
-                      className="group flex h-10 items-center gap-2 bg-emerald-400 px-4 text-xs font-semibold text-emerald-950 transition-all duration-300 hover:bg-emerald-300"
+                      className="group hidden sm:flex h-10 rounded-sm items-center gap-2 bg-emerald-400 px-4 text-xs font-semibold text-emerald-950 transition-all duration-300 hover:bg-emerald-300"
                     >
                       <span>Start tracking</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -482,7 +482,6 @@ export function Navbar({ userProfile }: NavbarProps) {
                   className="absolute left-0 right-0 top-full z-40 overflow-hidden border-b border-border bg-background/98 shadow-[0_25px_45px_rgba(0,0,0,0.2)] backdrop-blur-2xl md:hidden"
                 >
                   <div className="px-4 pb-5 pt-3 sm:px-6">
-
                     <div className="mb-4 flex items-center justify-between">
                       <span className="font-mono text-[9px] tracking-[0.18em] text-muted-foreground">
                         EXPLORE PRICEDROP
@@ -573,7 +572,7 @@ export function Navbar({ userProfile }: NavbarProps) {
       </header>
 
       {/* Fixed header spacing */}
-      <div className="h-[76px]" aria-hidden="true" />
+      <div className="h-19" aria-hidden="true" />
 
       {/* Authentication modal */}
       <AuthModal
